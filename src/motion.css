@@ -1,0 +1,39 @@
+:root {
+  --motion-spring: cubic-bezier(.22,1,.36,1);
+}
+.layout main, .modal-backdrop { animation: none; }
+button, .btn, .quick-actions button, .team-button {
+  transition: transform 280ms var(--motion-spring), background-color 200ms ease, box-shadow 280ms ease, opacity 160ms ease;
+}
+button:active:not(:disabled) { transform: scale(.955); }
+.bottom-nav button:active { transform: scale(.92); }
+.auth-main { animation: auth-arrive 500ms var(--motion-spring) both; }
+.auth-card { animation: auth-card-arrive 560ms var(--motion-spring) both; }
+.auth-story-icon { animation: brand-arrive 650ms var(--motion-spring) both; }
+.desktop-nav { position: relative; }
+.bottom-nav, .desktop-nav { isolation: isolate; }
+.bottom-nav button, .desktop-nav button { position: relative; z-index: 1; }
+.nav-selection {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 21px;
+  background: linear-gradient(145deg,#ffffffdb,#cfe2fc99);
+  border: 1px solid #ffffffc7;
+  box-shadow: inset 0 1px 0 #fff,0 3px 12px #4b75a91a;
+}
+.desktop-nav .nav-selection { border-radius: 15px; }
+.bottom-nav button.active, .desktop-nav button.active { background: transparent; box-shadow: none; }
+.bottom-nav button.active:before { display: none; }
+.modal { transform-origin: center bottom; }
+#toast { transition: opacity 200ms ease,transform 360ms var(--motion-spring); border-radius: 20px; }
+@keyframes auth-arrive { from { opacity: .25; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes auth-card-arrive { from { opacity: .35; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes brand-arrive { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (hover:hover) and (pointer:fine) {
+  .btn.primary:hover { transform: translateY(-1px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  button:active:not(:disabled), .btn.primary:hover { transform: none; }
+}
