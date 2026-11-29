@@ -1,0 +1,28 @@
+/* Frosted surfaces share the same geometry and controls as the app. */
+:root { --blue: #317ce9; --navy: #243b55; --muted: #637b96; --line: #ffffffb8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #dfeafa; }
+body { background: radial-gradient(ellipse at 5% 5%, #a9ceffb0, transparent 48%), radial-gradient(ellipse at 95% 85%, #d4c2f4b0, transparent 48%), linear-gradient(145deg, #edf5ff, #e3eafb 55%, #f3edfb); background-attachment: fixed; }
+h1,h2,h3,.money { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.layout { background: #f2f7fc62; box-shadow: 0 0 80px #4a6b9614; }
+.topbar,.desktop-sidebar,.bottom-nav,.auth-card,.card,.member-card,.toolbar,.personal-dues,.viewer-note { border: 1px solid #ffffffb8; background: #ffffff9c; -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%); box-shadow: inset 0 1px 0 #fff, 0 8px 28px #45618b0b; }
+.topbar { border-width: 0 0 1px; background: #f9fcffad; }
+.card,.member-card,.toolbar { border-radius: 25px; }
+.balance { background: linear-gradient(135deg, #3d8af0e8, #3667d9df); border: 1px solid #ffffff9c; box-shadow: inset 0 1px 0 #ffffff7a, 0 14px 34px #3569b833; }
+.balance .card-label,.balance-footer { color: #edf5ff; }
+.btn,.month-picker,.team-button,.quick-actions button { border: 1px solid #ffffffd9; background: #ffffffb0; box-shadow: inset 0 1px 0 #fff, 0 4px 14px #5874990b; border-radius: 15px; }
+.btn.primary { background: linear-gradient(160deg,#478ef6,#2769d9); border-color: #ffffff80; color: #fff; box-shadow: inset 0 1px 0 #ffffff55, 0 7px 18px #3174d324; }
+.bottom-nav { bottom: max(12px,env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 456px; border-radius: 28px; background: #f9fcffb8; padding-bottom: 5px; box-shadow: inset 0 1px 0 #fff, 0 9px 35px #34537221; }
+.bottom-nav button { border-radius: 20px; }
+.bottom-nav button.active { background: #dbeaffb8; color: #246ccc; }
+.auth-frame { background: transparent; }
+.auth-story { background: linear-gradient(140deg,#d1e6ff9c,#ffffff50 55%,#d8d1f180); border-color: #ffffffaa; }
+.auth-main { background: transparent; }
+.auth-card { padding: 28px; border-radius: 30px; }
+.auth-card .subtitle,.auth-help,.auth-footer,.auth-access-note { color: #60768f; }
+.auth-card .field input,.field input,.field select,.field textarea { background: #ffffffb5; border-color: #dbe5f1; border-radius: 15px; }
+.auth-story-icon { filter: drop-shadow(0 18px 28px #3c628d20); }
+.modal,.install-sheet { background: #f8fbfff0; border: 1px solid #fff; border-radius: 28px; -webkit-backdrop-filter: blur(28px); backdrop-filter: blur(28px); box-shadow: inset 0 1px 0 #fff,0 25px 90px #24456e30; }
+.modal-backdrop,.install-backdrop { background: #253e603d; -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
+@media(min-width:1000px) { .desktop-sidebar { border-width: 0 1px 0 0; background: #f2f8ff94; } .bottom-nav { display: none; } .auth-card { padding: 32px; } .auth-main { max-width: 560px; } }
+@media(max-width:399px) { .auth-card { padding: 23px 19px; } }
+@media(prefers-reduced-transparency:reduce) { .topbar,.desktop-sidebar,.bottom-nav,.auth-card,.card,.member-card,.toolbar,.personal-dues,.viewer-note { background-color: #f5f8fd; backdrop-filter: none; -webkit-backdrop-filter: none; } }
+@supports not (backdrop-filter:blur(1px)) { .topbar,.bottom-nav,.auth-card,.card,.member-card,.toolbar { background-color: #f3f7fc; } }

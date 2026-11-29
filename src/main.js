@@ -18,6 +18,7 @@ import './styles.css';
 import './annual-payment.css';
 import './notifications.css';
 import './reminder-alarm.css';
+import './glass.css';
 import { initialTeam,applyTeamRoles,teamRole } from './team.js';
 import { cashBalance, chooseWeek, paidForMember, weeklyTarget, readCashWorkbook } from './cash-import.js';
 const $=(s,r=document)=>r.querySelector(s);
