@@ -1,5 +1,5 @@
 // Set enabled to false to restore the application on the next deployment.
-export const maintenance = { enabled: true };
+export const maintenance = { enabled: false };
 
 if (maintenance.enabled) {
   document.title = 'Sedang maintenance - FlexKas';
