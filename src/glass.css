@@ -26,3 +26,20 @@ h1,h2,h3,.money { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sa
 @media(max-width:399px) { .auth-card { padding: 23px 19px; } }
 @media(prefers-reduced-transparency:reduce) { .topbar,.desktop-sidebar,.bottom-nav,.auth-card,.card,.member-card,.toolbar,.personal-dues,.viewer-note { background-color: #f5f8fd; backdrop-filter: none; -webkit-backdrop-filter: none; } }
 @supports not (backdrop-filter:blur(1px)) { .topbar,.bottom-nav,.auth-card,.card,.member-card,.toolbar { background-color: #f3f7fc; } }
+
+/* Liquid glass refinements: specular edges, layered highlights and deeper wallpaper. */
+:root { --muted: #5e728b; --line: #ffffffa8; }
+body { background: radial-gradient(ellipse at 0% 8%,#87bdffa6,transparent 43%),radial-gradient(ellipse at 90% 32%,#c7e6ed91,transparent 40%),radial-gradient(ellipse at 90% 100%,#b8a5ec94,transparent 52%),linear-gradient(130deg,#e3f2ff,#eef2fc 50%,#e3def7); background-attachment: fixed; }
+.layout { background: #f7faff32; }
+.topbar,.desktop-sidebar,.bottom-nav,.auth-card,.card,.member-card,.toolbar,.personal-dues,.viewer-note { background-image: linear-gradient(135deg,#ffffff70 0%,#ffffff14 48%,#e8eaff1a 100%); background-color: #ffffff72; border-color: #ffffffc9; box-shadow: inset 0 1.5px 1px #ffffffed,inset 1px 0 1px #ffffffa8,inset 0 -1px 1px #8ca4ce1f,0 10px 32px #36567f12; -webkit-backdrop-filter: blur(26px) saturate(165%); backdrop-filter: blur(26px) saturate(165%); }
+.auth-card { background-image: linear-gradient(145deg,#ffffffba,#ffffff40 43%,#f4edff50); box-shadow: inset 0 1.5px 0 #fff,inset 0 -1px 0 #ffffff80,0 24px 60px #405a8621; border-radius: 34px; }
+.balance { background: linear-gradient(130deg,#65a5f6eb,#367be5ef 48%,#425fd4ed); box-shadow: inset 0 2px 1px #ffffffaa,inset 1px 0 1px #ffffff80,0 16px 35px #3672c738; }
+.balance:after { width: 220px; height: 220px; top: -90px; right: -65px; background: linear-gradient(145deg,#ffffff35,#ffffff02); border-color:#ffffff13; border-radius:65px; }
+.balance .card-label,.balance-footer { color:#f4f8ff; }
+.bottom-nav { background: linear-gradient(120deg,#ffffffc9,#f3f8ffa8 55%,#edeafcc4); box-shadow: inset 0 1.5px 1px #fff,inset 0 -1px 0 #ffffff80,0 12px 38px #344c7926; border-radius: 30px; }
+.bottom-nav button.active { background:linear-gradient(150deg,#ffffffd9,#cfe3ff94); box-shadow:inset 0 1px 0 #fff,0 3px 10px #497dc214; }
+.btn,.team-button,.month-picker,.quick-actions button { background-image:linear-gradient(150deg,#ffffffb0,#ffffff1a); box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #d9e4f14d,0 5px 14px #3b5b8a0d; }
+.btn.primary { background-image:linear-gradient(150deg,#65a7ff,#347eea 55%,#3168d2); box-shadow:inset 0 1.5px 1px #ffffffa8,0 9px 20px #3273d12b; }
+.auth-story { background:linear-gradient(140deg,#b4d8ff50,#f5fbff24 48%,#c5c6ef38); }
+.auth-story-icon { border-radius:30px; filter:drop-shadow(0 18px 22px #345c8c25); }
+@media(prefers-reduced-transparency:reduce) { .topbar,.desktop-sidebar,.bottom-nav,.auth-card,.card,.member-card,.toolbar,.personal-dues,.viewer-note { background: #f4f8fe; -webkit-backdrop-filter:none; backdrop-filter:none; } }
