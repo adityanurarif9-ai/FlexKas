@@ -3,7 +3,7 @@ export const ACCOUNT_KEYS=['adit','rainer','kiandra','bima','fakhri'];
 export function loginEmail(value){
   let email=String(value||'').trim().toLowerCase();
   if(!email.includes('@'))email+='@'+LOGIN_DOMAIN;
-  if(!ACCOUNT_KEYS.some(name=>email===`${name}@${LOGIN_DOMAIN}`))throw new Error('Gunakan akun anggota Flexbox yang diberikan pengelola.');
+  if(!ACCOUNT_KEYS.some(name=>email===`${name}@${LOGIN_DOMAIN}`)&&!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@gmail\.com$/.test(email))throw new Error('Gunakan akun anggota Flexbox yang diberikan pengelola.');
   return email;
 }
 export function canManage(profile){return profile?.member_key==='fakhri'&&profile?.access_role==='admin'}

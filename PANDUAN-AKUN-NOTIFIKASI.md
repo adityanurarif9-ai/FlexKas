@@ -123,3 +123,17 @@ Pembaruan kotak Notifikasi: tidak perlu mengulang SQL atau mengganti kunci. Pesa
 
 
 Alarm penerima: minta Fakhri menekan Ingatkan pada anggota belum lunas, atau Tes pengingat untuk pengecekan meskipun sudah lunas. Saat penerima membuka FlexKas, pengingat baru menampilkan panel alarm dan bunyi berulang maksimal 12 detik. Tekan Hentikan alarm untuk mengakhiri lebih cepat. Jika muncul Bunyikan alarm, ketuk agar browser mengizinkan audio. Pengingat lama tidak membunyikan alarm ulang ketika login. Push pada aplikasi tertutup memakai suara notifikasi HP, sesuai izin dan pengaturan perangkat. Tidak perlu SQL, key, atau impor environment tambahan.
+
+
+## Pemulihan lewat Gmail
+
+Tombol **Lupa password?** membuka `/reset-password.html`. Pengguna memasukkan Gmail yang telah dihubungkan pengelola, membuka tautan terbaru di Gmail, lalu membuat password minimal 12 karakter. Email yang tidak terdaftar mendapat jawaban umum. Tautan kedaluwarsa dapat diminta ulang. Halaman pemulihan terpisah dari dashboard; token dihapus dari URL dan tidak disimpan ke localStorage.
+
+Sebelum digunakan:
+1. Di proyek Supabase **kas_flexbox**, aktifkan custom SMTP dengan layanan pengirim dan alamat pengirim yang terverifikasi. Konfigurasi SakuPintar tidak berlaku otomatis ke proyek ini.
+2. Site URL: `https://kas.flexboxstudio.site`. Tambahkan redirect persis `https://kas.flexboxstudio.site/reset-password.html`. Template Reset password harus memakai `{{ .ConfirmationURL }}`.
+3. Owner menyimpan pemetaan anggota ke Gmail di `.local-data/recovery-emails.json` (privat, diabaikan Git), kemudian menjalankan `node --env-file=.env.local scripts/link-recovery-emails.mjs .local-data/recovery-emails.json`. Script mempertahankan UUID, password dan profil. Jalankan setelah versi Gmail login diterbitkan. Hanya masukkan Gmail yang sudah disetujui pemilik/pengelola, tanpa menebak alamat anggota.
+4. Setelah dihubungkan, anggota masuk memakai **Gmail dan password lama**. Alias lama tidak lagi dipakai untuk akun yang sudah dipindah. Anggota yang belum dipetakan tetap memakai alias dan jalur reset owner sebelumnya.
+5. Uji pada akun sendiri: minta tautan, periksa Gmail/Spam, buka tautan, simpan password baru, lalu masuk kembali. Jangan mengirim email percobaan ke anggota tanpa persetujuannya.
+
+Alamat Gmail, kredensial SMTP, token pemulihan, dan backup pemetaan tidak boleh di-commit.
