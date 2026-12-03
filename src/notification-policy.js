@@ -1,6 +1,6 @@
 import {duesForPeriod} from './account-policy.js';
 export function visibleNotifications(rows,state,profile){
-  return rows.filter(row=>row.userId===profile?.user_id&&(row.kind==='test'||(row.kind==='dues'&&duesForPeriod(state,profile,row.periodId)?.remaining>0)));
+  return rows.filter(row=>row.userId===profile?.user_id&&(['test','income','expense'].includes(row.kind)||(row.kind==='dues'&&duesForPeriod(state,profile,row.periodId)?.remaining>0)));
 }
 export function inboxFromHistory(state,profile,deliveries,lastTest){
   const rows=deliveries.filter(row=>row.user_id===profile.user_id&&row.status==='sent').flatMap(row=>{

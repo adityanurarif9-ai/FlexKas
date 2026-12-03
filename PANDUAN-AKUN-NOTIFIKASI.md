@@ -137,3 +137,14 @@ Sebelum digunakan:
 5. Uji pada akun sendiri: minta tautan, periksa Gmail/Spam, buka tautan, simpan password baru, lalu masuk kembali. Jangan mengirim email percobaan ke anggota tanpa persetujuannya.
 
 Alamat Gmail, kredensial SMTP, token pemulihan, dan backup pemetaan tidak boleh di-commit.
+
+
+## Notifikasi transaksi kas
+
+Mulai fitur ini diaktifkan, pemasukan/pengeluaran baru membuat notifikasi tim dalam transaksi database yang sama dengan penyimpanan kas. Catatan lama tidak dikirim ulang. Pengubahan atau penghapusan transaksi tidak membuat notifikasi baru. Pembayaran sekaligus/impor diringkas per jenis transaksi dalam satu penyimpanan.
+
+Semua anggota, termasuk bendahara, dapat melihat notifikasi pada menu Notifikasi. Isinya mengambil judul, nominal, dan tanggal dari catatan kas terkini. Catatan yang sudah dihapus tidak ditampilkan. Status dibaca tetap terpisah per akun/perangkat.
+
+Pemberitahuan HP dikirim setelah penyimpanan ke perangkat yang sudah mengizinkan notifikasi. Pada iPhone, pasang aplikasi ke layar utama sebelum mengizinkan. Kotak notifikasi tetap tersedia tanpa izin HP. Notifikasi transaksi tidak menyalakan alarm iuran selama 12 detik. Pesan HP memakai teks umum; detail uang dilihat setelah membuka aplikasi.
+
+Pengiriman memakai klaim per kejadian dan akun agar permintaan ulang tidak menggandakan pesan. Jika layanan push gagal, kas dan kotak notifikasi tetap tersimpan. Pemrosesan berikutnya dapat mencoba ulang kejadian dalam 10 menit terakhir; pengiriman HP bergantung pada izin, koneksi, serta layanan push perangkat.

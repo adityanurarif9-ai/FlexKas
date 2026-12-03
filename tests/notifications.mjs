@@ -55,7 +55,7 @@ test('normal reminders target selected unpaid account/week, reject future weeks,
 
 test('notification API reader always queries the authenticated account only',async()=>{
   const state=initialTeam(),scopes=[];
-  const db={from(table){const q={select(){return q},eq(field,value){if(field==='user_id')scopes.push(value);return q},order(){return q},limit(){return q},single:async()=>({data:{state}}),maybeSingle:async()=>({data:null}),then(resolve){assert.equal(table,'flex_reminder_deliveries');return Promise.resolve({data:[history(),history('other-id')]}).then(resolve)}};return q}};
+  const db={from(table){const q={select(){return q},eq(field,value){if(field==='user_id')scopes.push(value);return q},order(){return q},limit(){return q},single:async()=>({data:{state}}),maybeSingle:async()=>({data:null}),then(resolve){if(table==='flex_transaction_events')return Promise.resolve({data:[]}).then(resolve);assert.equal(table,'flex_reminder_deliveries');return Promise.resolve({data:[history(),history('other-id')]}).then(resolve)}};return q}};
   const result=await listNotifications(db,viewer);assert.equal(result.notifications.length,1);assert.ok(scopes.every(id=>id==='adit-id'));
 });
 

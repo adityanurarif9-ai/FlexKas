@@ -1,3 +1,4 @@
+import {transactionNotices} from '../src/transaction-notices.js';
 import {ACCOUNT_KEYS,jakartaDate} from '../src/account-policy.js';
 import {inboxFromHistory} from '../src/notification-policy.js';
 import {sendToSubscriptions} from './push.js';
@@ -13,13 +14,14 @@ export function reminderRequest(body){
   return {memberKey:body.memberKey||null,periodId:body.periodId||null};
 }
 export async function listNotifications(db,profile){
-  const [wallet,deliveries,test]=await Promise.all([
+  const [wallet,deliveries,test,events]=await Promise.all([
     db.from('flex_wallet').select('state').eq('singleton',true).single(),
     db.from('flex_reminder_deliveries').select('user_id,period_id,day_jakarta,status,updated_at').eq('user_id',profile.user_id).eq('status','sent').order('updated_at',{ascending:false}).limit(100),
-    db.from('flex_push_test_limits').select('user_id,last_test_at').eq('user_id',profile.user_id).maybeSingle()
+    db.from('flex_push_test_limits').select('user_id,last_test_at').eq('user_id',profile.user_id).maybeSingle(),
+    db.from('flex_transaction_events').select('id,kind,transaction_ids,created_at').order('created_at',{ascending:false}).limit(100)
   ]);
-  if(wallet.error||deliveries.error||test.error)throw new Error('Kotak notifikasi belum dapat dimuat.');
-  return {notifications:inboxFromHistory(wallet.data.state,profile,deliveries.data,test.data),date:jakartaDate(),serverTime:new Date().toISOString()};
+  if(wallet.error||deliveries.error||test.error||events.error)throw new Error('Kotak notifikasi belum dapat dimuat.');
+  return {notifications:[...inboxFromHistory(wallet.data.state,profile,deliveries.data,test.data),...transactionNotices(events.data,wallet.data.state,profile)].sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt)).slice(0,100),date:jakartaDate(),serverTime:new Date().toISOString()};
 }
 export async function sendTestReminder(db,actor,memberKey,{deliver=sendToSubscriptions}={}){
   requireReminderAdmin(actor);

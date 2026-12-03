@@ -10,3 +10,4 @@ dist/
 # Data kas pribadi tidak dimasukkan ke Git
 .local-data/
 *.xlsx
+supabase/.temp/

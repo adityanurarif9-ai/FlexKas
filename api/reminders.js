@@ -1,3 +1,4 @@
+import {processTransactionNotices} from '../server/transaction-notifications.js';
 import {requireReminderAdmin,reminderRequest} from '../server/notifications.js';
 import {backend,authorizedCron,authenticatedProfile,processReminders,respondError} from '../server/push.js';
 export default async function handler(req,res){
@@ -11,6 +12,8 @@ export default async function handler(req,res){
       const profile=await authenticatedProfile(db,req);
       requireReminderAdmin(profile);options=reminderRequest(req.body);
     }
-    return res.status(200).json(await processReminders(db,options));
+    const result=await processReminders(db,options);
+    if(req.method==='GET')await processTransactionNotices(db);
+    return res.status(200).json(result);
   }catch(error){return respondError(res,error)}
 }

@@ -38,7 +38,7 @@ const KEY='flexkas:v1';let storageOK=true;
 let state=initialTeam(),localArchive=null,teamBackup=null;
 try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Array.isArray(saved.members)&&Array.isArray(saved.transactions))localArchive=saved}catch{}
 
-async function save(next){if(!ensureAdmin())return false;if(runtime.busy){toast('Kas sedang disimpan. Tunggu sebentar.');return false}runtime.busy=true;const generation=runtime.generation;document.querySelectorAll('.modal button[type=submit],#confirm').forEach(b=>b.disabled=true);try{const result=await writeSnapshot(next,runtime.revision);if(generation!==runtime.generation)return false;applySnapshot(result);return true}catch(error){toast(authMessage(error));return false}finally{runtime.busy=false;document.querySelectorAll('.modal button[type=submit],#confirm').forEach(b=>b.disabled=false)}}
+async function save(next){if(!ensureAdmin())return false;if(runtime.busy){toast('Kas sedang disimpan. Tunggu sebentar.');return false}runtime.busy=true;const generation=runtime.generation;document.querySelectorAll('.modal button[type=submit],#confirm').forEach(b=>b.disabled=true);try{const result=await writeSnapshot(next,runtime.revision);if(generation!==runtime.generation)return false;applySnapshot(result);try{await apiRequest('/api/transaction-notifications');await refreshNotifications()}catch{/* Cash and inbox events are already committed; push delivery can retry. */}return generation===runtime.generation}catch(error){toast(authMessage(error));return false}finally{runtime.busy=false;document.querySelectorAll('.modal button[type=submit],#confirm').forEach(b=>b.disabled=false)}}
 let toastTimer;function toast(msg){$('#toast').textContent=msg;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),4000)}
 const titles={overview:'Beranda',transactions:'Transaksi',dues:'Iuran Tim',reports:'Laporan',notifications:'Notifikasi',members:'Anggota'};
 const navIcons={overview:'home',transactions:'swap',dues:'wallet',reports:'chart',notifications:'bell',members:'users'};
@@ -176,7 +176,8 @@ async function refreshNotifications(force=false){
     inbox.rows=rows;inbox.error='';inbox.loading=false;
     const newRows=inbox.prefs.newUnread(rows);
     reconcileReminderAlarm(rows,runtime.profile);
-    const now=Date.parse(result.serverTime)||Date.now(),fresh=recentAlarmRows(newRows,now),oldIds=newRows.filter(row=>!fresh.includes(row)).map(row=>row.id);
+    const now=Date.parse(result.serverTime)||Date.now(),transactionRows=newRows.filter(row=>['income','expense'].includes(row.kind)),fresh=recentAlarmRows(newRows.filter(row=>!['income','expense'].includes(row.kind)),now),oldIds=newRows.filter(row=>!fresh.includes(row)).map(row=>row.id);
+    if(recentAlarmRows(transactionRows,now).length)toast('Ada catatan pemasukan atau pengeluaran baru. Buka Notifikasi untuk melihatnya.');
     inbox.prefs.markAnnounced(oldIds);
     if(fresh.length&&showReminderAlarm(fresh,runtime.profile,()=>{closeModal();openNotifications()},{now}))inbox.prefs.markAnnounced(fresh.map(row=>row.id));
     if((changed||force)&&page==='notifications'&&!document.querySelector('.modal'))render();else updateNotificationBadge();
