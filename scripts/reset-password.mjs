@@ -1,47 +1,39 @@
-// Owner-only recovery for aliases without mailboxes. Never shipped to the browser.
-import { createClient } from "@supabase/supabase-js";
+import { hashPassword } from "../server/auth/passwords.js";
+import { closePool, createPool } from "../server/db/pool.js";
 import { randomBytes } from "node:crypto";
-import { mkdir, open } from "node:fs/promises";
-import { resolve } from "node:path";
-import { ACCOUNT_KEYS } from "../src/account-policy.js";
+
 const member = process.argv[2];
-if (!ACCOUNT_KEYS.includes(member))
-  throw new Error("Pilih akun: fakhri, adit, rainer, kiandra, atau bima.");
-const url = process.env.SUPABASE_URL,
-  key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-if (!url || !key)
-  throw new Error("Konfigurasi owner belum tersedia di .env.local.");
-const client = createClient(url, key, {
-  auth: { persistSession: false, autoRefreshToken: false },
-});
-const profile = await client
-  .from("flex_profiles")
-  .select("user_id")
-  .eq("member_key", member)
-  .single();
-if (profile.error || !profile.data)
-  throw new Error(
-    "Profil tepercaya tidak ditemukan. Periksa pemetaan akun terlebih dahulu.",
-  );
-const password = randomBytes(21).toString("base64url") + "aA9!";
-await mkdir(".local-data", { recursive: true });
-const path = resolve(".local-data", `reset-${member}-${Date.now()}.txt`),
-  file = await open(path, "wx", 0o600);
-try {
-  // Record the credential before mutation so a disk error cannot lose it.
-  await file.write(
-    `PRIVAT — hanya untuk pemilik akun\nAkun: ${member}@flexboxstudio.site\nUUID: ${profile.data.user_id}\nPassword baru: ${password}\nStatus: lihat hasil terminal untuk memastikan reset berhasil.\n`,
-  );
-  const { error } = await client.auth.admin.updateUserById(
-    profile.data.user_id,
-    { password },
-  );
-  if (error)
-    throw new Error("Reset belum berhasil. Password dalam file belum berlaku.");
-  await file.write(
-    "Reset berhasil. Segera ganti password di menu Akun FlexKas.\n",
-  );
-} finally {
-  await file.close();
+const KEYS = ["adit", "rainer", "kiandra", "bima", "fakhri"];
+if (!KEYS.includes(member)) {
+  console.error("Pemakaian: node --env-file=.env.local scripts/reset-password.mjs <adit|rainer|kiandra|bima|fakhri>");
+  process.exit(1);
 }
-console.log(`Reset berhasil. Password tersimpan di: ${path}`);
+
+const password = randomBytes(18).toString("base64url");
+const pool = createPool();
+try {
+  const hashValue = await hashPassword(password);
+  const result = await pool.query(
+    `update public.app_users
+        set password_hash = $2,
+            password_reset_required = false,
+            status = 'active',
+            updated_at = now()
+      where member_key = $1
+      returning login_identifier`,
+    [member, hashValue],
+  );
+  if (!result.rows.length)
+    throw new Error(`Akun ${member} belum ada. Jalankan scripts/create-accounts.mjs dulu.`);
+  await pool.query(
+    `update public.app_refresh_sessions set revoked_at = now()
+      where revoked_at is null
+        and user_id = (select id from public.app_users where member_key = $1)`,
+    [member],
+  );
+  console.log(`Password baru untuk ${member} (${result.rows[0].login_identifier}):`);
+  console.log(password);
+  console.log("Simpan sekarang; password tidak ditampilkan lagi.");
+} finally {
+  await closePool(pool);
+}

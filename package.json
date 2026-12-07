@@ -8,7 +8,9 @@
     "build": "node scripts/check-env.mjs && node scripts/build-icons.mjs && vite build && node scripts/build-sw.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 5194 --strictPort",
     "test": "node --test tests/*.mjs",
+    "test:db": "node --env-file=.env.local --test tests/postgres.mjs",
     "migrate:db": "node --env-file=.env.local scripts/migrate-db.mjs",
+    "dev:api": "node --env-file=.env.local server/index.js",
     "icons": "node scripts/build-icons.mjs",
     "setup:accounts": "node --env-file=.env.local scripts/setup-accounts.mjs",
     "setup:push": "node scripts/generate-push-keys.mjs"
@@ -19,7 +21,9 @@
     "vite": "^7.1.0"
   },
   "dependencies": {
+    "@node-rs/argon2": "^2.2.2",
     "@supabase/supabase-js": "^2.118.0",
+    "express": "^5.3.0",
     "fflate": "^0.8.3",
     "pg": "^8.23.1",
     "web-push": "^3.6.7"

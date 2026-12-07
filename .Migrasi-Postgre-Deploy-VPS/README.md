@@ -59,7 +59,7 @@ Diperbarui otomatis oleh agent. Status: `NOT STARTED` | `IN PROGRESS` | `BLOCKED
 |---|---|---|
 | Phase 0 — Repository & Infrastructure Audit | `PASS` | Laporan di `reports/`. Menunggu persetujuan owner. |
 | Phase 1 — Local PostgreSQL 18 Foundation | `PASS` | Schema, migration runner, pool, dan validasi live PostgreSQL 18 selesai. |
-| Phase 2 — Backend API, Auth, Supabase Decoupling | `NOT STARTED` | — |
+| Phase 2 — Backend API, Auth, Supabase Decoupling | `PASS` | Backend + auth + test live selesai; frontend switch ditunda ke cutover. |
 | Phase 3 — Data Migration & Feature Parity | `NOT STARTED` | — |
 | Phase 4 — VPS PostgreSQL & Coolify | `NOT STARTED` | Di luar scope sesi ini. |
 | Phase 5 — Deployment, Cutover, Rollback | `NOT STARTED` | Di luar scope sesi ini. |

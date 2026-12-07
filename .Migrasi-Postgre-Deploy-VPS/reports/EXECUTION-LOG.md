@@ -55,3 +55,22 @@ Catatan kronologis pekerjaan migrasi. Tanpa secret, tanpa data keuangan.
 **Report:** `reports/PHASE-1-LOCAL-DATABASE-REPORT.md`.
 
 **Catatan:** password lokal berada di `.env.local` dan tidak masuk Git. Ganti password `flexbox` setelah sesi.
+
+---
+
+## 2026-12-08 — Phase 2 (Backend API, Auth, Decoupling)
+
+**Fase:** Phase 2
+**Status:** `PASS` (backend); frontend cutover ditunda ke Phase 4/5.
+
+**Pekerjaan:** Express API mandiri di PostgreSQL 18, auth Argon2id + cookie HttpOnly sesi ber-hash, CSRF/origin, rate limit, route kas/push/notifikasi/pengingat/health, repository SQL, seed akun, reset password, recovery token sekali pakai, migration `0002_auth_accounts.sql`.
+
+**Bukti live:** login viewer/admin, 403 viewer save, 409 revision, 400 state invalid, inbox, push endpoint allowlist, pengingat admin, cron 401, recovery generik, logout revoke — semua lulus.
+
+**Test:** `npm test` 46 pass / 0 fail / 1 skip; `npm run test:db` 1 pass; `npm run build` sukses.
+
+**Report:** `reports/PHASE-2-BACKEND-API-REPORT.md`.
+
+**Keputusan:** frontend tetap memakai Supabase agar produksi tidak putus sebelum backend di-deploy. Database Supabase production tidak diubah.
+
+**Blocker berikutnya (Phase 3):** butuh akses ekspor data Supabase (service-role key / dump) untuk migrasi data nyata + rekonsiliasi.
