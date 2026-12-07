@@ -50,3 +50,18 @@ Folder ini berisi **dokumen instruksi untuk AI coding agents** yang mengerjakan 
 - Jangan mengasumsikan password hash dari Supabase Auth dapat digunakan langsung oleh sistem Argon2id baru.
 - Jangan membuka port PostgreSQL `5432` ke internet publik pada VPS.
 - Jangan menghapus proyek Supabase lama setelah cutover; pertahankan untuk rollback sampai periode stabilisasi selesai.
+
+## Status fase
+
+Diperbarui otomatis oleh agent. Status: `NOT STARTED` | `IN PROGRESS` | `BLOCKED` | `PASS`.
+
+| Fase | Status | Catatan |
+|---|---|---|
+| Phase 0 — Repository & Infrastructure Audit | `PASS` | Laporan di `reports/`. Menunggu persetujuan owner. |
+| Phase 1 — Local PostgreSQL 18 Foundation | `IN PROGRESS` | Kode/schema ditulis; validasi live butuh kredensial DB. |
+| Phase 2 — Backend API, Auth, Supabase Decoupling | `NOT STARTED` | — |
+| Phase 3 — Data Migration & Feature Parity | `NOT STARTED` | — |
+| Phase 4 — VPS PostgreSQL & Coolify | `NOT STARTED` | Di luar scope sesi ini. |
+| Phase 5 — Deployment, Cutover, Rollback | `NOT STARTED` | Di luar scope sesi ini. |
+
+Log eksekusi: `reports/EXECUTION-LOG.md`.
