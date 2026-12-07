@@ -310,3 +310,25 @@ Prinsip keamanan:
 - Setup akun, notifikasi, push, dan pemulihan lengkap: [PANDUAN-AKUN-NOTIFIKASI.md](./PANDUAN-AKUN-NOTIFIKASI.md).
 - Konfigurasi deploy: `vercel.json`.
 - Schema database: `supabase/001_team_accounts.sql` dan `supabase/migrations/`.
+
+## Migrasi ke PostgreSQL mandiri
+
+Status migrasi: lihat tabel status di [`.Migrasi-Postgre-Deploy-VPS/README.md`](./.Migrasi-Postgre-Deploy-VPS/README.md) dan log di `.Migrasi-Postgre-Deploy-VPS/reports/EXECUTION-LOG.md`.
+
+| Fase | Status |
+|---|---|
+| Phase 0 — Audit repository & infrastruktur | `PASS` |
+| Phase 1 — Fondasi PostgreSQL 18 lokal | `PASS` |
+| Phase 2 — Backend API, auth, decoupling Supabase | `NOT STARTED` |
+| Phase 3 — Migrasi data & parity fitur | `NOT STARTED` |
+| Phase 4 — PostgreSQL VPS & Coolify | `NOT STARTED` |
+| Phase 5 — Deploy, cutover, rollback | `NOT STARTED` |
+
+Fondasi PostgreSQL mandiri (Phase 1):
+
+- Schema baru: `database/migrations/0001_initial_schema.sql` (tanpa `auth.*`, tanpa RLS Supabase; otorisasi diputuskan backend).
+- Pool koneksi: `server/db/pool.js`; transaksi: `server/db/transaction.js`; migration runner: `server/db/migrate.js`; repository kas: `server/db/wallet.js`.
+- Jalankan migration: `node --env-file=.env.local scripts/migrate-db.mjs`.
+- `DATABASE_URL` hanya di `.env.local` (diabaikan Git) dan hanya untuk server. Jangan pernah memakai awalan `VITE_`.
+
+Aplikasi produksi masih memakai Supabase sampai Phase 2 selesai. Database Supabase production tidak diubah oleh pekerjaan migrasi ini.

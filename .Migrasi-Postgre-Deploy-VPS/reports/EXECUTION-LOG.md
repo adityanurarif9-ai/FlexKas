@@ -39,3 +39,19 @@ Catatan kronologis pekerjaan migrasi. Tanpa secret, tanpa data keuangan.
 - Kredensial Supabase (service role) dan konfirmasi akses data sumber dibutuhkan untuk Phase 3.
 
 **Status Phase 0:** `PASS` (audit). Persetujuan owner: menunggu.
+
+---
+
+## 2026-12-08 — Phase 1 (Local PostgreSQL 18 Foundation)
+
+**Fase:** Phase 1
+**Status:** `PASS`
+**Pekerjaan:** PostgreSQL 18 schema, migration runner, pool, transaction helper, wallet repository, live migration.
+
+**Live result:** PostgreSQL `18.6`, database `FlexKas`, role `flexkas_app`; migration `0001_initial_schema.sql` applied successfully.
+
+**Verification:** 5 members, wallet revision `0`, 5 wallet members, 12 public tables; `npm test` 40 pass; `npm run build` success.
+
+**Report:** `reports/PHASE-1-LOCAL-DATABASE-REPORT.md`.
+
+**Catatan:** password lokal berada di `.env.local` dan tidak masuk Git. Ganti password `flexbox` setelah sesi.

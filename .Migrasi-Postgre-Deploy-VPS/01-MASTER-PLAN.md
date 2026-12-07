@@ -125,7 +125,7 @@ Output: web/API deployments, smoke tests, final backup, write freeze, final impo
 | Fase | Status | Bukti |
 |---|---|---|
 | Phase 0 | `PASS` | `reports/PHASE-0-AUDIT-REPORT.md` + 6 laporan pendukung |
-| Phase 1 | `IN PROGRESS` | `database/`, `server/db/`, `reports/PHASE-1-LOCAL-DATABASE-REPORT.md` |
+| Phase 1 | `PASS` | `database/migrations/0001_initial_schema.sql`, `server/db/`, `reports/PHASE-1-LOCAL-DATABASE-REPORT.md` |
 | Phase 2 | `NOT STARTED` | — |
 | Phase 3 | `NOT STARTED` | — |
 | Phase 4 | `NOT STARTED` | di luar scope sesi ini |
