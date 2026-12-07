@@ -1,32 +1,120 @@
-import {apiRequest} from './cloud.js';
-const publicKey=import.meta.env.VITE_VAPID_PUBLIC_KEY||'';
-function keyBytes(value){const s=value.replace(/-/g,'+').replace(/_/g,'/');return Uint8Array.from(atob(s+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0))}
-function boundUser(){try{return localStorage.getItem('flexkas:push-user')}catch{return null}}
-export async function enablePush(client,profile){
-  if(!publicKey)throw new Error('Pengingat HP belum diaktifkan oleh pengelola.');
-  if(import.meta.env.DEV)throw new Error('Buka https://kas-flexbox.vercel.app dari HP untuk mengaktifkan notifikasi.');
-  if(!window.isSecureContext||!('serviceWorker'in navigator)||!('Notification'in window)||!('PushManager'in window))throw new Error('Browser ini belum mendukung notifikasi. Di iPhone, pasang ke layar utama lalu buka ikon FlexKas.');
-  if(Notification.permission==='denied')throw new Error('Notifikasi diblokir. Izinkan FlexKas lewat pengaturan browser atau HP.');
-  const permission=Notification.permission==='granted'?'granted':await Notification.requestPermission();
-  if(permission!=='granted')throw new Error('Izin notifikasi belum diberikan. Kamu tetap bisa melihat status iuran di aplikasi.');
+import { apiRequest } from "./cloud.js";
+const publicKey = import.meta.env.VITE_VAPID_PUBLIC_KEY || "";
+function keyBytes(value) {
+  const s = value.replace(/-/g, "+").replace(/_/g, "/");
+  return Uint8Array.from(atob(s + "=".repeat((4 - (s.length % 4)) % 4)), (c) =>
+    c.charCodeAt(0),
+  );
+}
+function boundUser() {
+  try {
+    return localStorage.getItem("flexkas:push-user");
+  } catch {
+    return null;
+  }
+}
+export async function enablePush(client, profile) {
+  if (!publicKey)
+    throw new Error("Pengingat HP belum diaktifkan oleh pengelola.");
+  if (import.meta.env.DEV)
+    throw new Error(
+      "Buka https://kas-flexbox.vercel.app dari HP untuk mengaktifkan notifikasi.",
+    );
+  if (
+    !window.isSecureContext ||
+    !("serviceWorker" in navigator) ||
+    !("Notification" in window) ||
+    !("PushManager" in window)
+  )
+    throw new Error(
+      "Browser ini belum mendukung notifikasi. Di iPhone, pasang ke layar utama lalu buka ikon FlexKas.",
+    );
+  if (Notification.permission === "denied")
+    throw new Error(
+      "Notifikasi diblokir. Izinkan FlexKas lewat pengaturan browser atau HP.",
+    );
+  const permission =
+    Notification.permission === "granted"
+      ? "granted"
+      : await Notification.requestPermission();
+  if (permission !== "granted")
+    throw new Error(
+      "Izin notifikasi belum diberikan. Kamu tetap bisa melihat status iuran di aplikasi.",
+    );
   let timer;
-  const registration=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>timer=setTimeout(()=>reject(new Error('Aplikasi belum siap untuk notifikasi. Muat ulang lalu coba lagi.')),10000))]).finally(()=>clearTimeout(timer));
-  let subscription=await registration.pushManager.getSubscription();
-  if(subscription&&boundUser()!==profile.user_id){await subscription.unsubscribe();subscription=null}
-  subscription ||= await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:keyBytes(publicKey)});
-  const serialized=subscription.toJSON();
-  const {error}=await client.from('flex_push_subscriptions').upsert({user_id:profile.user_id,endpoint:subscription.endpoint,p256dh:serialized.keys.p256dh,auth:serialized.keys.auth},{onConflict:'endpoint'});
-  if(error){await subscription.unsubscribe().catch(()=>{});throw new Error('Izin browser sudah ada, tetapi perangkat belum terdaftar. Coba aktifkan lagi.')}
-  try{localStorage.setItem('flexkas:push-user',profile.user_id)}catch{}
+  const registration = await Promise.race([
+    navigator.serviceWorker.ready,
+    new Promise(
+      (_, reject) =>
+        (timer = setTimeout(
+          () =>
+            reject(
+              new Error(
+                "Aplikasi belum siap untuk notifikasi. Muat ulang lalu coba lagi.",
+              ),
+            ),
+          10000,
+        )),
+    ),
+  ]).finally(() => clearTimeout(timer));
+  let subscription = await registration.pushManager.getSubscription();
+  if (subscription && boundUser() !== profile.user_id) {
+    await subscription.unsubscribe();
+    subscription = null;
+  }
+  subscription ||= await registration.pushManager.subscribe({
+    userVisibleOnly: true,
+    applicationServerKey: keyBytes(publicKey),
+  });
+  const serialized = subscription.toJSON();
+  const { error } = await client
+    .from("flex_push_subscriptions")
+    .upsert(
+      {
+        user_id: profile.user_id,
+        endpoint: subscription.endpoint,
+        p256dh: serialized.keys.p256dh,
+        auth: serialized.keys.auth,
+      },
+      { onConflict: "endpoint" },
+    );
+  if (error) {
+    await subscription.unsubscribe().catch(() => {});
+    throw new Error(
+      "Izin browser sudah ada, tetapi perangkat belum terdaftar. Coba aktifkan lagi.",
+    );
+  }
+  try {
+    localStorage.setItem("flexkas:push-user", profile.user_id);
+  } catch {}
   return true;
 }
-export async function disablePush(client){
-  if(!('serviceWorker'in navigator))return;
-  const registration=await navigator.serviceWorker.getRegistration('/');
-  const sub=await registration?.pushManager?.getSubscription();
-  if(sub){await sub.unsubscribe();await client.from('flex_push_subscriptions').delete().eq('endpoint',sub.endpoint)}
-  try{localStorage.removeItem('flexkas:push-user')}catch{}
+export async function disablePush(client) {
+  if (!("serviceWorker" in navigator)) return;
+  const registration = await navigator.serviceWorker.getRegistration("/");
+  const sub = await registration?.pushManager?.getSubscription();
+  if (sub) {
+    await sub.unsubscribe();
+    await client
+      .from("flex_push_subscriptions")
+      .delete()
+      .eq("endpoint", sub.endpoint);
+  }
+  try {
+    localStorage.removeItem("flexkas:push-user");
+  } catch {}
 }
-export const testPush=memberKey=>apiRequest('/api/push-test','POST',memberKey?{memberKey}:{});
-export const sendReminders=(memberKey,periodId)=>apiRequest('/api/reminders','POST',{...(memberKey?{memberKey}:{}),...(periodId?{periodId}:{})});
-export function pushState(profile){return typeof Notification!=='undefined'&&Notification.permission==='granted'&&boundUser()===profile?.user_id}
+export const testPush = (memberKey) =>
+  apiRequest("/api/push-test", "POST", memberKey ? { memberKey } : {});
+export const sendReminders = (memberKey, periodId) =>
+  apiRequest("/api/reminders", "POST", {
+    ...(memberKey ? { memberKey } : {}),
+    ...(periodId ? { periodId } : {}),
+  });
+export function pushState(profile) {
+  return (
+    typeof Notification !== "undefined" &&
+    Notification.permission === "granted" &&
+    boundUser() === profile?.user_id
+  );
+}

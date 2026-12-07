@@ -2,8 +2,8 @@
 export const maintenance = { enabled: false };
 
 if (maintenance.enabled) {
-  document.title = 'Sedang maintenance - FlexKas';
-  document.querySelector('#app').innerHTML = `
+  document.title = "Sedang maintenance - FlexKas";
+  document.querySelector("#app").innerHTML = `
     <style>
       * { box-sizing: border-box; }
       body { margin: 0; background: radial-gradient(ellipse at 15% 20%, #b3d6ff, transparent 50%), radial-gradient(ellipse at 85% 85%, #d9c8f4, transparent 52%), linear-gradient(145deg, #eef6ff, #e5edf9); color: #22364d; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
@@ -35,11 +35,15 @@ if (maintenance.enabled) {
       <p>FlexKas sedang diperbarui agar lebih nyaman digunakan. Silakan kembali lagi nanti.</p>
       <button type="button" id="maintenance-reload">Cek lagi</button>
     </section></main>`;
-  document.querySelector('#maintenance-reload').addEventListener('click', () => location.reload());
+  document
+    .querySelector("#maintenance-reload")
+    .addEventListener("click", () => location.reload());
   // Keep installed applications up to date while the wallet interface is closed.
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {});
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker
+      .register("/sw.js", { updateViaCache: "none" })
+      .catch(() => {});
   }
 } else {
-  import('./main.js');
+  import("./main.js");
 }
