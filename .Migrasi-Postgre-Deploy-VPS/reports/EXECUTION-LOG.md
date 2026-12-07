@@ -22,6 +22,8 @@ Catatan kronologis pekerjaan migrasi. Tanpa secret, tanpa data keuangan.
 **Test:** `npm test` 51 pass/0 fail/1 skip; `npm run test:db` 1 pass PostgreSQL 18.6; `npm run test:migration` 5 pass; `npm run build` pass.
 
 **Files:** lihat `reports/PHASE-3-EXIT-REVIEW.md` dan migration tooling README.
+**Commit SHA:** `9f0b8f8b8315773ee815d7cd1ee69d6198646130` (`feat(migration): add safe phase 3 pipeline`).
+**Push status:** pushed to `origin/main`, verified remote SHA matches local.
 
 ---
 
