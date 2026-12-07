@@ -1,5 +1,7 @@
 # 05 — Phase 3: Data Migration & Feature Parity
 
+Status: `BLOCKED` — tooling and synthetic pipeline complete; real Supabase export, PostgreSQL 18 rehearsal import, production reconciliation, and restore rehearsal await owner-provided source credentials and separate rehearsal databases. See `reports/PHASE-3-EXIT-REVIEW.md`.
+
 ## Tujuan
 
 Memindahkan data aplikasi dari Supabase ke PostgreSQL lokal secara repeatable, dapat diaudit, dan dapat direkonsiliasi. Pastikan seluruh fitur FlexKas memiliki perilaku setara sebelum production VPS.

@@ -4,6 +4,27 @@ Catatan kronologis pekerjaan migrasi. Tanpa secret, tanpa data keuangan.
 
 ---
 
+## 2026-12-08 — Phase 3 tooling dan safety audit
+
+**Fase:** Phase 3
+**Status:** `BLOCKED`
+
+**Pekerjaan:**
+- Audit target `FlexKas`: PostgreSQL 18.6, role non-superuser, 5 member, 5 local users, wallet dev state. Tidak ada reset/truncate/import ke target utama.
+- Backup target dibuat privately dengan `pg_dump -Fc`; checksum dicatat di `PRE-MIGRATION-BACKUP-REPORT.md`.
+- Tooling dibuat: `inspect-source.mjs`, `export-source.mjs`, `validate-export.mjs`, `import-target.mjs`, `reconcile.mjs`, `verify-restore.mjs`, `backup-target.mjs`, `lib.js`.
+- Migration `0003_identity_mapping.sql` menambah mapping UUID permanen.
+- Synthetic pipeline menguji checksum, mapping, JSONB, integer financial totals, password preservation, notification history, no event replay, idempotency, CAS, dan authorization.
+- Supabase production/frontend production tidak diubah.
+
+**Blocker:** source URL/service-role key tidak tersedia; separate rehearsal/restore DB tidak dapat diakses oleh `flexkas_app`; real source reconciliation dan restore tidak dijalankan.
+
+**Test:** `npm test` 51 pass/0 fail/1 skip; `npm run test:db` 1 pass PostgreSQL 18.6; `npm run test:migration` 5 pass; `npm run build` pass.
+
+**Files:** lihat `reports/PHASE-3-EXIT-REVIEW.md` dan migration tooling README.
+
+---
+
 ## 2026-12-07 — Phase 0 (Repository & Infrastructure Audit)
 
 **Fase:** Phase 0

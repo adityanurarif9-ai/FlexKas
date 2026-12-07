@@ -1,5 +1,9 @@
 # 01 — Master Plan Migrasi FlexKas ke PostgreSQL dan VPS
 
+## Status terkini
+
+Phase 3: `BLOCKED`. Tooling migrasi dan synthetic regression lulus; source Supabase belum dapat diakses, sehingga real export/import/reconciliation/restore belum boleh diklaim selesai. Lihat `reports/PHASE-3-EXIT-REVIEW.md`.
+
 ## 1. Tujuan akhir
 
 Mengubah FlexKas dari aplikasi yang terikat pada Supabase Auth, Supabase Postgres RPC, dan Supabase REST client menjadi aplikasi mandiri pada infrastruktur sendiri:

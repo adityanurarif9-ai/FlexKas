@@ -13,7 +13,16 @@
     "dev:api": "node --env-file=.env.local server/index.js",
     "icons": "node scripts/build-icons.mjs",
     "setup:accounts": "node --env-file=.env.local scripts/setup-accounts.mjs",
-    "setup:push": "node scripts/generate-push-keys.mjs"
+    "setup:push": "node scripts/generate-push-keys.mjs",
+    "migration:inspect": "node --env-file=.env.local scripts/migration/inspect-source.mjs",
+    "migration:export": "node --env-file=.env.local scripts/migration/export-source.mjs",
+    "migration:validate": "node scripts/migration/validate-export.mjs",
+    "migration:import": "node --env-file=.env.local scripts/migration/import-target.mjs",
+    "migration:import:dry": "node --env-file=.env.local scripts/migration/import-target.mjs",
+    "migration:reconcile": "node --env-file=.env.local scripts/migration/reconcile.mjs",
+    "migration:restore-test": "node scripts/migration/verify-restore.mjs",
+    "migration:backup": "node --env-file=.env.local scripts/migration/backup-target.mjs",
+    "test:migration": "node --test tests/migration.mjs tests/migration-pipeline.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.11",
