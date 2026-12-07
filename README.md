@@ -1,92 +1,312 @@
-# FlexKas — aplikasi kas tim Flexbox
+# FlexKas — kas tim Flexbox
 
-Tampilan responsif: HP memakai satu kolom dan navigasi bawah seperti SakuPintar; tablet memakai ruang lebih lebar; desktop mulai 1000px memakai sidebar, ringkasan tiga kolom, grafik arus kas, panel iuran, dan tabel transaksi.
+PWA pencatatan kas untuk tim Flexbox: pemasukan, pengeluaran, iuran mingguan, laporan, dan notifikasi. Satu kas bersama untuk lima akun. Tampilan responsif: HP memakai satu kolom dan navigasi bawah, tablet memakai ruang lebih lebar, desktop mulai 1000px memakai sidebar.
 
-## Menjalankan di Visual Studio Code
+- Produksi: <https://kas-flexbox.vercel.app/>
+- Repo: <https://github.com/adityanurarif9-ai/FlexKas>
+- Tidak ada file APK. Pemasangan memakai fitur PWA browser.
 
-1. Buka folder `D:\apk_kas_flexbox`.
-2. Buka terminal, jalankan `npm install` sekali.
-3. Jalankan `npm run dev`.
-4. Buka alamat lokal yang ditampilkan.
+## Inti aplikasi
+
+- **Frontend** — Vite + vanilla JavaScript di `src/`. Tanpa framework UI.
+- **Database** — Supabase Postgres. Data kas disimpan sebagai satu baris JSONB di `flex_wallet`.
+- **Auth** — Supabase Auth. Lima akun tetap; Fakhri admin, Adit/Rainer/Kiandra/Bima hanya melihat.
+- **Otorisasi** — diperiksa di database lewat RLS dan fungsi `security definer`, bukan hanya tombol UI.
+- **API** — fungsi serverless Vercel di `api/` untuk push, kotak notifikasi, tes pengingat, dan cron.
+- **Push** — Web Push + VAPID. Perangkat mendaftar sendiri setelah memberi izin.
+- **PWA** — manifest, ikon, dan service worker offline shell dibuat saat build.
+
+### Alur data
+
+1. Pengguna login memakai akun tim.
+2. `flex_snapshot()` mengembalikan state kas, revision, dan profil.
+3. Hanya Fakhri yang lolos `flex_save_wallet()`.
+4. Simpan memakai `revision`; versi lama ditolak agar perubahan tidak saling menimpa.
+5. Trigger database mencatat transaksi baru sebagai event notifikasi.
+6. Frontend memuat ulang kas setiap 60 detik dan notifikasi setiap 15 detik saat tab terlihat.
+
+## Struktur proyek
+
+```text
+api/                         Endpoint Vercel: reminders, notifications, push-test, transaction-notifications
+server/                      Logika backend: service role, Web Push, klaim pengiriman
+src/
+  entry.js                   Gate maintenance lalu memuat main.js
+  main.js                    Render halaman, state, modal, aksi kas
+  cloud.js                   Login Supabase, RPC snapshot/save, request API
+  account-policy.js          Aturan akun, admin, iuran, validasi password
+  team.js                    Roster awal dan migrasi peran
+  cash-import.js             Baca Excel .xlsx di browser dan validasi total
+  dues-payment.js            Pembayaran iuran satu bulan / banyak minggu
+  annual-report.js           Perhitungan rekap tahunan
+  annual-view.js             Tampilan dan CSV rekap tahunan
+  notification-*.js          Inbox, kebijakan pesan, penyimpanan status baca
+  push-client.js             Aktivasi dan penghentian Web Push
+  reminder-alarm.js          Alarm 12 detik saat aplikasi terbuka
+  install-*.js               Ajakan pemasangan PWA Android/iPhone
+  recovery*.js               Halaman lupa password
+  *.css                      Tata letak dan tema
+public/                      Manifest, ikon, service worker push
+supabase/
+  001_team_accounts.sql      Schema utama, RLS, RPC, tabel push
+  002_team_display_roles.sql Update label jabatan untuk DB lama (opsional)
+  migrations/                Migrasi notifikasi transaksi
+scripts/                     Setup akun, push, ikon, service worker, reset password
+tests/                       Test node:test + PGlite
+index.html                   Halaman aplikasi
+reset-password.html          Halaman pemulihan password
+vercel.json                  Header cache dan jadwal cron
+vite.config.js               Entry app + recovery
+```
+
+## Prasyarat
+
+- Node.js **22+**.
+- npm.
+- Proyek Supabase khusus FlexKas.
+- Vercel — hanya diperlukan untuk push notification dan cron produksi.
+- HTTPS atau localhost untuk PWA dan Web Push.
+
+## Mulai cepat — UI saja
+
+Cara tercepat melihat tampilan:
+
+```powershell
+npm install
+npm run dev
+```
+
+Buka <http://127.0.0.1:5194/>.
+
+Tanpa `.env.local`, aplikasi tetap tampil tetapi login **nonaktif** dengan pesan:
+
+> Akun tim belum diaktifkan. Pengelola perlu menghubungkan Supabase terlebih dahulu.
+
+Tidak ada mode demo atau login lokal yang melewati Supabase. Untuk login dan menyimpan kas, lanjut ke setup penuh.
+
+## Setup penuh lokal
+
+### 1. Siapkan Supabase
+
+1. Buat proyek baru khusus FlexKas. Jangan campur dengan proyek lain.
+2. Di **Authentication**, matikan pendaftaran pengguna baru / *Allow new users to sign up*.
+3. Ambil **Project URL** dan **publishable key** dari menu API.
+4. Ambil **service_role key** untuk server/pengelola saja. Jangan pernah memakai awalan `VITE_`.
+
+### 2. Jalankan SQL berurutan
+
+Buka SQL Editor Supabase, lalu jalankan:
+
+1. `supabase/001_team_accounts.sql` — schema utama, RLS, RPC, tabel push.
+2. `supabase/migrations/20261203125817_transaction_notifications.sql` — event dan pengiriman notifikasi transaksi.
+3. `supabase/002_team_display_roles.sql` — **opsional**, hanya untuk database lama yang masih memakai label jabatan sebelumnya.
+
+`001` boleh dijalankan ulang; kas yang sudah ada tidak dihapus. Migrasi notifikasi wajib dijalankan agar notifikasi transaksi berfungsi.
+
+### 3. Isi environment lokal
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Isi minimal:
+
+```dotenv
+VITE_SUPABASE_URL=https://PROJECT.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=PUBLISHABLE_KEY
+SUPABASE_URL=https://PROJECT.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=SERVICE_ROLE_KEY
+```
+
+`.env.local` diabaikan Git. Jangan unggah atau kirim isinya ke chat/grup.
+
+### 4. Buat akun tim
+
+```powershell
+npm run setup:accounts
+```
+
+Skrip membuat lima akun terkonfirmasi tanpa email verifikasi, lalu menghubungkannya ke `flex_profiles`. Password acak disimpan hanya di `.local-data/akun-flexkas-....txt`.
+
+Untuk melanjutkan akun yang belum dibuat:
+
+```powershell
+npm run setup:accounts -- rainer kiandra bima
+```
+
+Skrip sengaja berhenti pada akun duplikat. Jangan mengambil alih akun yang sudah ada.
+
+### 5. Aktifkan push — opsional
+
+```powershell
+npm run setup:push
+```
+
+Hasilnya `.local-data/push.env`. Tambahkan isinya ke environment lokal/Vercel:
+
+```dotenv
+VITE_VAPID_PUBLIC_KEY=...
+VAPID_PUBLIC_KEY=...
+VAPID_PRIVATE_KEY=...
+VAPID_SUBJECT=https://kas-flexbox.vercel.app
+CRON_SECRET=...
+```
+
+`CRON_SECRET` minimal 32 karakter. Push tidak dapat diuji lewat `npm run dev`; aktivasi push sengaja diblokir di mode development.
+
+### 6. Jalankan aplikasi
+
+```powershell
+npm run dev
+```
+
+Buka <http://127.0.0.1:5194/>, masuk sebagai Fakhri, lalu impor Excel kas.
+
+### 7. Impor Excel
+
+Buka **Impor Excel** di beranda atau panel tim. Pilih workbook dengan tab **Kas Tim** dan **Catatan Pembayaran**, periksa pratinjau, lalu simpan. File dibaca di browser dan tidak diunggah. Impor mengganti kas bersama, bukan menambah duplikat. Cadangan sebelum impor disimpan lokal.
+
+## Environment variables
+
+| Nama | Sisi | Wajib | Keterangan |
+| --- | --- | --- | --- |
+| `VITE_SUPABASE_URL` | Frontend | Ya | Project URL Supabase |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Frontend | Ya | Publishable/anon key, aman tampil |
+| `VITE_VAPID_PUBLIC_KEY` | Frontend | Push | Kunci publik VAPID |
+| `SUPABASE_URL` | Backend | Ya | Project URL untuk server |
+| `SUPABASE_SERVICE_ROLE_KEY` | Backend | Ya | Service role, rahasia server |
+| `VAPID_PUBLIC_KEY` | Backend | Push | Sama dengan `VITE_VAPID_PUBLIC_KEY` |
+| `VAPID_PRIVATE_KEY` | Backend | Push | Rahasia, server saja |
+| `VAPID_SUBJECT` | Backend | Push | URL aplikasi |
+| `CRON_SECRET` | Backend | Cron | Minimal 32 karakter |
+
+Aturan aman:
+
+- Jangan memberi awalan `VITE_` pada service key, VAPID private, atau `CRON_SECRET`.
+- `scripts/check-env.mjs` menolak penempatan rahasia pada nama frontend saat `npm run build`.
+- `npm run dev` tidak menjalankan pemeriksaan itu; tetap disiplin saat mengisi `.env.local`.
+
+## Perintah npm
+
+| Perintah | Fungsi |
+| --- | --- |
+| `npm run dev` | Server lokal `http://127.0.0.1:5194/` |
+| `npm run build` | Cek env, buat ikon, build Vite, buat `dist/sw.js` |
+| `npm run preview` | Pratinjau hasil build di port yang sama |
+| `npm test` | Jalankan seluruh test |
+| `npm run icons` | Buat ulang ikon PNG 180/192/512px |
+| `npm run setup:accounts` | Buat lima akun tim dan profilnya |
+| `npm run setup:push` | Buat pasangan VAPID dan `CRON_SECRET` |
+
+Pemulihan password oleh owner:
+
+```powershell
+node --env-file=.env.local scripts/reset-password.mjs adit
+```
+
+## Build dan deploy Vercel
+
+```powershell
+npm run build
+npm run preview
+```
+
+Hasil build ada di `dist/`.
+
+Impor repo ke Vercel:
+
+- Framework: **Vite**
+- Build command: `npm run build`
+- Output directory: `dist`
+- Tambahkan seluruh environment Production, lalu redeploy.
+
+`vercel.json` sudah mengatur:
+
+- Cache `no-store` untuk `sw.js` dan `sw-push.js`.
+- Cache `no-cache` untuk halaman, manifest, dan aset logo.
+- Cron harian `/api/reminders` pukul **11:00 UTC / 18:00 WIB**.
+
+Pada paket Vercel Hobby, waktu eksekusi cron bisa bergeser dalam satu jam. PWA dan push memerlukan HTTPS; `localhost` dianggap aman untuk pengembangan.
+
+## Aturan data dan akses
+
+- Lima anggota tetap: Adit, Rainer, Kiandra, Bima, Fakhri.
+- Fakhri satu-satunya admin/bendahara. Empat lainnya viewer.
+- Hak akses diperiksa di database. Permintaan ubah dari viewer ditolak meskipun memanggil RPC langsung.
+- Data kas berupa satu state JSONB: anggota, transaksi, periode iuran, nominal mingguan, saldo awal.
+- Simpan memakai `revision`; perangkat dengan versi lama mendapat error dan harus memuat ulang.
+- Transaksi maksimal 20.000, anggota tepat 5, saldo tidak boleh negatif.
+- Status iuran memakai **tahun + nomor minggu**, bukan tanggal pembayaran. Lebih bayar tidak otomatis dipindahkan ke minggu lain.
+- Impor Excel mengganti seluruh kas bersama. Ekspor/cadangkan data lama sebelum impor.
+- Kas tidak dapat dimuat atau diubah tanpa internet dan sesi akun yang sah.
 
 ## Fitur
 
-- Beranda, transaksi, iuran, laporan, dan anggota.
-- Tambah/edit/hapus transaksi; pemeriksaan saldo sebelum pengeluaran.
-- Pembayaran iuran otomatis masuk ke buku kas dan status anggota.
-- Filter bulan, pencarian, laporan arus kas/kategori, ekspor CSV dan cetak.
-- Pemeriksaan arsip lokal lama dan pengaturan akun melalui panel akun.
-- Logo SVG dompet, uang rupiah, dan aksen koin emas, dengan simbol Flexbox asli tetap di bagian depan. Ikon PNG 180/192/512px dibuat dari SVG untuk iPhone dan Android.
-- PWA dengan manifest, petunjuk pemasangan Android/iPhone, dan shell offline pada build produksi.
+### Kas dan laporan
 
-## Build dan Vercel
+- Beranda, transaksi, iuran, laporan, anggota.
+- Tambah/edit/hapus transaksi dengan pemeriksaan saldo.
+- Filter bulan, pencarian, laporan arus kas, rincian kategori.
+- Ekspor CSV dan cetak.
+- Laporan tahunan: saldo awal/akhir, 12 bulan, rekap iuran per anggota.
+- Pembayaran iuran satu bulan atau beberapa minggu sekaligus; satu pembayaran dipecah per minggu.
 
-Jalankan `npm run build`. Hasilnya ada di `dist/`. Untuk memeriksa hasil build, jalankan `npm run preview`.
+### Notifikasi dan pengingat
 
-Impor repo `adityanurarif9-ai/FlexKas` ke Vercel. Framework: Vite; build: `npm run build`; output: `dist`. Konfigurasi sudah tersedia di `vercel.json`. PWA memerlukan HTTPS atau localhost.
+- Inbox untuk semua akun; badge belum dibaca disimpan per akun/perangkat.
+- Push Web Push untuk pengingat iuran dan transaksi baru.
+- Fakhri dapat mengirim pengingat atau tes per anggota.
+- Pengingat biasa dibatasi satu kali per akun + minggu + hari Jakarta.
+- Alarm dua nada maksimal 12 detik hanya saat aplikasi terbuka.
+- Notifikasi transaksi dibuat dalam transaksi database yang sama dengan penyimpanan kas.
+- Detail nama dan nominal tidak ditampilkan di layar kunci.
 
-## Akun tim dan kas bersama
+### PWA dan pemulihan
 
-**Konfigurasi Supabase FlexKas diperlukan sebelum login dapat digunakan.** Ikuti [panduan akun dan notifikasi](./PANDUAN-AKUN-NOTIFIKASI.md). Fakhri merupakan satu-satunya admin; Adit, Rainer, Kiandra, dan Bima hanya melihat kas. Hak akses diperiksa di database, bukan hanya tombol UI. Lima alamat `@flexboxstudio.site` dipakai sebagai nama login tanpa pengiriman email verifikasi.
+- Ajakan pemasangan pada kunjungan pertama Android/iPhone.
+- Shell offline disimpan; data kas tetap memerlukan jaringan.
+- Ganti password dari menu Akun.
+- Lupa password lewat Gmail yang sudah dihubungkan owner; detail di [PANDUAN-AKUN-NOTIFIKASI.md](./PANDUAN-AKUN-NOTIFIKASI.md).
 
-Data kas disimpan pada satu database bersama. Server menolak perubahan dari akun penonton dan penyimpanan dengan versi lama. Tidak ada riwayat keuangan asli atau password bawaan di repository. Saldo dimulai nol; Fakhri meninjau lalu mengimpor Excel sekali untuk seluruh tim. Arsip localStorage versi lama tetap di perangkat dan hanya dapat dimuat setelah Fakhri login serta meninjaunya.
+## Troubleshooting
 
-Pengingat menggunakan Web Push dengan izin pada setiap HP. Kode API, jadwal harian Vercel, VAPID, dan pendaftaran perangkat sudah tersedia; perlu konfigurasi server untuk mengaktifkannya. Anggota yang lunas dan Fakhri tidak menerima pengingat tunggakan. Suara khusus hanya saat aplikasi terbuka; suara latar belakang mengikuti pengaturan HP. Akun dapat mengganti password sendiri; pemulihan dilakukan owner karena alamat login tidak memiliki kotak email.
+| Gejala | Penyebab | Solusi |
+| --- | --- | --- |
+| `Port 5194 is already in use` | Server Vite lama masih hidup | Hentikan proses node lama, lalu `npm run dev` lagi |
+| Tombol masuk `disabled` | `.env.local` kosong / key belum diisi | Isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY` |
+| `Akun tim belum diaktifkan` | Env frontend tidak terbaca | Restart `npm run dev` setelah mengubah `.env.local` |
+| `Akun belum diizinkan untuk FlexKas` | `flex_profiles` belum terhubung | Jalankan `npm run setup:accounts` dan periksa pemetaan |
+| `/api/*` 404 di local | Vite tidak menjalankan fungsi Vercel | Pakai `vercel dev` atau uji di deployment |
+| Push gagal saat development | Aktivasi push diblokir di mode dev | Uji lewat HTTPS/Vercel, lalu pasang di layar utama |
+| Notifikasi transaksi tidak muncul | Migrasi belum dijalankan | Jalankan `supabase/migrations/20261203125817_transaction_notifications.sql` |
+| `Kas sudah berubah` saat menyimpan | Revision sudah bergeser | Muat ulang kas, lalu ulangi perubahan |
+| iPhone tidak menerima push | iOS < 16.4 atau belum dipasang | Update iOS dan tambahkan ke Layar Utama |
 
-PWA menyimpan shell aplikasi untuk dibuka kembali, tetapi kas tidak dapat dimuat atau diubah tanpa internet dan sesi akun yang sah. Tidak ada file APK.
+## Testing dan keamanan
 
-## Susunan proyek
+```powershell
+npm test
+```
 
-- `src/main.js`: halaman dan alur pencatatan kas.
-- `src/styles.css`: tata letak HP, tablet, dan desktop.
-- `public/assets/`: logo FlexKas dan logo Flexbox asli.
-- `public/manifest.webmanifest`: identitas aplikasi di layar utama.
-- `scripts/build-icons.mjs`: membuat ikon PNG dari logo SVG; jalankan `npm run icons` jika mengubah logo.
-- `scripts/build-sw.mjs`: membuat shell offline; logo dan manifest dicari dari jaringan terlebih dahulu agar pembaruan tidak tertahan cache. Pada mode development, cache service worker FlexKas lama dilepas.
+Test memakai `node:test` dan PGlite, mencakup:
 
-Proyek ini terpisah dari SakuPintar dan pratinjau Sites sebelumnya. Repository tujuan: https://github.com/adityanurarif9-ai/FlexKas.git
+- Login alias dan penolakan pendaftaran publik.
+- RLS, admin tetap, revision conflict, isolasi subscription.
+- Iuran mingguan, cicilan, pergantian tahun, lebih bayar.
+- Impor Excel dan penolakan data tidak cocok.
+- Notifikasi, klaim pengiriman, alarm, dan inbox.
+- Laporan tahunan dan pemulihan password.
 
-## Impor Excel kas mingguan
+Prinsip keamanan:
 
-Buka **Impor Excel** di beranda atau panel tim, pilih workbook dengan tab **Kas Tim** dan **Catatan Pembayaran**, lalu periksa pratinjau sebelum menekan **Gunakan data Excel ini**. File mentah dibaca di browser dan tidak diunggah atau disertakan ke GitHub. Setelah persetujuan Fakhri, catatan hasil impor disimpan ke database bersama.
+- Tidak ada password bawaan atau data keuangan asli di repository.
+- Service key, VAPID private, dan `CRON_SECRET` hanya untuk server.
+- `.env*` (kecuali `.env.example`), `.local-data/`, `*.xlsx`, dan `dist/` diabaikan Git.
+- API memakai Bearer token akun; cron memakai `CRON_SECRET` dengan perbandingan waktu konstan.
+- Endpoint push dibatasi ke layanan push tepercaya; langganan mati dihapus saat 404/410.
 
-Importer mendukung susunan workbook yang diberikan: lima anggota pada Kas Tim!B11:B15, nominal iuran di D7, saldo awal di G7, jadwal mingguan 2026 (baris 27–36) dan 2027 (baris 49–101), serta catatan pembayaran baris 8–807. Jika susunan berubah, importer menolak dengan keterangan, tanpa menyimpan sebagian data.
+## Dokumentasi lanjutan
 
-Status iuran memakai **tahun + nomor minggu** dari transaksi, bukan tanggal pembayaran. Bayar di muka, cicilan, dan lebih bayar tetap pada minggu yang dipilih. Nomor minggu mengikuti jadwal Excel dan dimulai ulang setiap tahun. Lebih bayar tidak otomatis dialokasikan ke minggu lain. Tanggal transaksi asli tetap dipakai untuk laporan arus kas bulanan. Ringkasan impor divalidasi terhadap total pemasukan, pengeluaran, saldo, dan setoran per anggota di Excel.
-
-Impor mengganti kas bersama, bukan menambahkan duplikat. Cadangan data sebelum impor disimpan lokal dan dapat dipulihkan melalui panel impor. Data kas lain yang ingin disimpan sebaiknya diunduh sebagai cadangan sebelum impor. Perangkat anggota membaca data yang sama setelah login; tidak perlu mengimpor lagi.
-
-Development dan preview memakai alamat tetap **http://127.0.0.1:5194/** agar data lokal tetap terlihat saat berpindah antara keduanya. Jalankan satu server saja. `npm test` menguji alokasi mingguan, cicilan, tahun pergantian, dan penolakan data tidak lengkap/tidak cocok.
-
-## Ajakan instal saat pertama masuk
-
-Pada kunjungan pertama melalui browser HP, FlexKas menampilkan ajakan pemasangan otomatis. Tombol Instal sekarang hanya memicu dialog sistem setelah diketuk dan setelah browser mengirim beforeinstallprompt. Jika belum tersedia, pengguna mendapat petunjuk pemasangan; iPhone memakai menu Bagikan → Tambahkan ke Layar Utama. Browser dalam aplikasi diberi petunjuk untuk membuka Chrome/Safari.
-
-Nanti saja, tombol tutup, dan Escape menunda promosi selama tujuh hari pada browser tersebut. Penawaran muncul paling banyak sekali per kunjungan, tidak menimpa formulir yang sedang terbuka, serta disembunyikan dalam mode aplikasi terpasang. Setelah appinstalled, petunjuk pemasangan disembunyikan dengan penanda lokal; event beforeinstallprompt baru membatalkan penanda tersebut bila aplikasi dapat dipasang kembali. Preferensi instal terpisah dari penyimpanan kas.
-
-Alamat produksi: https://kas-flexbox.vercel.app/. Pemasangan tetap memerlukan HTTPS atau localhost. Perilaku dialog bawaan ditentukan oleh browser; aplikasi tidak dapat memaksanya muncul tanpa ketukan.
-
-## Rekap tahunan dan pembayaran sekaligus
-
-- Buka **Laporan → Tahunan**, pilih tahun untuk saldo awal/akhir, total pemasukan/pengeluaran, grafik 12 bulan, rincian per bulan, dan rekap iuran per orang. **Ekspor rekap CSV** berisi ringkasan dan rekap iuran; **Transaksi CSV** berisi seluruh transaksi pada tahun terpilih. CSV dapat dibuka di Excel, dan Cetak tersedia untuk arsip.
-- Saldo awal tahun mencakup saldo pembukaan ditambah seluruh transaksi sebelum tahun tersebut. Arus kas mengikuti tanggal pembayaran sebenarnya. Rekap iuran mengikuti tahun minggu tujuannya, sehingga bayar di muka pada Desember untuk Januari tidak salah dianggap pemasukan Januari.
-- Fakhri membuka **Iuran Tim → Bayar 1 bulan / sekaligus**, memilih anggota, bulan kalender atau beberapa minggu, lalu tanggal pembayaran sebenarnya. Paket satu bulan mengikuti Jumat yang mulai pada bulan itu: empat atau lima minggu sesuai kalender. Minggu lunas dilewati; cicilan hanya ditambah sisanya. Tinjau total sebelum menyimpan.
-- Satu pembayaran dipecah menjadi rincian per minggu dengan penanda pembayaran yang sama, disimpan dalam satu permintaan dengan pemeriksaan versi. Total rincian menambah kas satu kali; tidak ada transaksi ringkasan tambahan. Perubahan atau penghapusan dilakukan pada rincian minggu yang bersangkutan. Lebih bayar lama tidak otomatis dipindahkan ke minggu lain.
-- Rekap sisa target tahunan mencakup minggu mendatang, sehingga berbeda dari tunggakan yang sudah jatuh tempo.
-- Jabatan **Kiandra: Keamanan**, **Bima: Kreatif**. Keduanya tetap akun lihat saja. Label database proyek lama dapat diperbarui melalui `supabase/002_team_display_roles.sql`; tidak mengubah izin, identitas anggota, atau catatan kas.
-
-## Pengingat per orang dan kotak Notifikasi
-
-- **Iuran Tim**: hanya Fakhri yang memiliki **Ingatkan** untuk anggota belum lunas dan **Tes pengingat** per orang. Pengingat biasa dibatasi satu kali per akun + minggu + hari Jakarta. Minggu mendatang tidak ditagih. Tes dibatasi satu kali per akun tujuan per menit dan tetap tersedia untuk anggota yang sudah lunas; pesan ditandai sebagai tes.
-- **Notifikasi** di navbar tersedia untuk setiap akun. Pesan hanya dapat diambil oleh pemilik akun yang sudah login; jumlah belum dibaca muncul pada badge. Tanda dibaca disimpan per akun pada perangkat tersebut. Kotak masuk dimuat ulang setiap 15 detik saat aplikasi terlihat dan saat menerima push.
-- Riwayat pengingat yang sudah ada (`flex_reminder_deliveries`) menjadi sumber pesan biasa; `sent` berarti tersimpan di kotak masuk, bukan jaminan HP membunyikannya. Pesan tetap tersedia tanpa langganan push. API mengembalikan jumlah perangkat yang benar-benar menerima pengiriman secara terpisah. Tes terakhir berasal dari waktu pada `flex_push_test_limits`. Tidak perlu tabel, migrasi, atau kunci baru.
-- Setelah minggu terkait lunas, pesan biasa dan badge disaring di server dan aplikasi. Notifikasi sistem yang masih tampil dapat ditutup oleh aplikasi saat status pembayaran akun tersebut tersinkron. Pesan tes tetap ditampilkan untuk pengecekan.
-- Akun penglihat tidak memiliki kontrol pengiriman, tes, atau jadwal pengingat. Mereka hanya menerima pesan dan memberi **izin notifikasi pada perangkatnya sendiri** melalui halaman Notifikasi. Izin HP tidak dapat diberikan oleh Fakhri dari jarak jauh. Suara singkat dalam aplikasi berjalan saat ada pesan baru yang belum dibaca dan setelah interaksi pengguna; suara ketika aplikasi tertutup mengikuti pengaturan HP. Tidak ada alarm jam yang dijamin berbunyi.
-
-## Alarm saat pengingat diterima
-
-Ketika anggota sedang membuka FlexKas dan pengingat baru dari Fakhri diterima, panel alarm tampil dengan bunyi dua nada berulang selama maksimal 12 detik. Penerima dapat menekan Hentikan alarm atau Lihat notifikasi. Jika browser belum mengizinkan audio otomatis, panel menyediakan Bunyikan alarm yang dapat diketuk langsung. Fakhri tidak dapat memaksa izin audio atau volume pada perangkat orang lain.
-
-Alarm hanya diputar untuk pesan baru dengan waktu penerimaan maksimal dua menit, menggunakan waktu server agar jam perangkat tidak mengubah penilaian. Pesan lama tetap dapat dibaca tanpa membunyikan alarm saat login. Pesan yang sudah diumumkan tidak membunyikan alarm ulang. Alarm berhenti ketika aplikasi disembunyikan, akun keluar/berganti, atau pengingat biasa tidak relevan lagi karena minggu tersebut lunas. Pesan Tes tetap boleh memicu alarm meskipun lunas.
-
-Saat aplikasi tertutup, push memakai suara notifikasi bawaan perangkat; bunyi alarm 12 detik hanya dijalankan dalam aplikasi yang terbuka. Tidak ada perubahan data kas, hak akses, schema database, atau kunci konfigurasi untuk pembaruan ini.
+- Setup akun, notifikasi, push, dan pemulihan lengkap: [PANDUAN-AKUN-NOTIFIKASI.md](./PANDUAN-AKUN-NOTIFIKASI.md).
+- Konfigurasi deploy: `vercel.json`.
+- Schema database: `supabase/001_team_accounts.sql` dan `supabase/migrations/`.
