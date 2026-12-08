@@ -22,6 +22,10 @@ if (!url || !key) {
   process.exit(2);
 }
 const outDir = String(args.out || process.env.MIGRATION_EXPORT_DIR || ".local-data/migration/export");
+if (args.apply && args["write-frozen"] !== "true") {
+  console.error("BLOCKED: final export requires --write-frozen=true");
+  process.exit(2);
+}
 try {
   await access(path.join(outDir, "manifest.json"));
   if (!args.force) { console.error(`Export sudah ada di ${outDir}. Pakai --force untuk menimpa.`); process.exit(2); }

@@ -1,4 +1,3 @@
-import { createClient } from "@supabase/supabase-js";
 import {
   recoveryTokens,
   requestRecovery,
@@ -10,20 +9,7 @@ import "./glass.css";
 import "./motion.css";
 import "./recovery.css";
 const root = document.querySelector("#app");
-const url = import.meta.env.VITE_SUPABASE_URL,
-  key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-// Isolate recovery from the dashboard session. No recovery token is persisted.
-const client =
-  url && key && !key.startsWith("sb_secret_")
-    ? createClient(url, key, {
-        auth: {
-          persistSession: false,
-          autoRefreshToken: false,
-          detectSessionInUrl: false,
-          storageKey: "flexkas-recovery",
-        },
-      })
-    : null;
+// Recovery uses one-time API tokens. No token is persisted.
 const hash = location.hash;
 history.replaceState(null, "", location.pathname);
 const esc = (s) =>
@@ -55,7 +41,7 @@ function requestForm(error = "") {
   shell(
     "Lupa password?",
     "Tautan untuk membuat password baru dikirim ke Gmail yang sudah dihubungkan ke akunmu.",
-    `<form id="recovery-form"><label class="field">Gmail anggota<input name="email" type="email" required autocomplete="email" placeholder="nama@gmail.com" autocapitalize="none" spellcheck="false"></label><p id="recovery-error" class="error" role="alert">${esc(error)}</p><button class="btn primary auth-submit" type="submit" ${client ? "" : "disabled"}>Kirim tautan ke Gmail</button></form><p class="auth-help">Belum menghubungkan Gmail? Hubungi pengelola. Periksa juga folder Spam setelah meminta tautan.</p>`,
+    `<form id="recovery-form"><label class="field">Gmail anggota<input name="email" type="email" required autocomplete="email" placeholder="nama@gmail.com" autocapitalize="none" spellcheck="false"></label><p id="recovery-error" class="error" role="alert">${esc(error)}</p><button class="btn primary auth-submit" type="submit" >Kirim tautan ke Gmail</button></form><p class="auth-help">Belum menghubungkan Gmail? Hubungi pengelola. Periksa juga folder Spam setelah meminta tautan.</p>`,
   );
   document.querySelector("#recovery-form").onsubmit = async (event) => {
     event.preventDefault();
@@ -66,7 +52,7 @@ function requestForm(error = "") {
     button.textContent = "Mengirim…";
     error.textContent = "";
     try {
-      await requestRecovery(client, form.elements.email.value);
+      await requestRecovery(null, form.elements.email.value);
       shell(
         "Periksa Gmail kamu",
         "Jika Gmail tersebut terhubung ke akun FlexKas, tautan pemulihan akan dikirim ke sana.",
@@ -102,12 +88,11 @@ function passwordForm() {
     error.textContent = "";
     try {
       await completeRecovery(
-        client,
+        null,
         form.elements.password.value,
         form.elements.confirmation.value,
       );
       ready = false;
-      await client.auth.signOut({ scope: "local" }).catch(() => {});
       shell(
         "Password berhasil diperbarui",
         "Kamu bisa masuk kembali memakai Gmail anggota dan password yang baru.",
@@ -131,7 +116,7 @@ async function boot() {
       "Tunggu sebentar.",
       '<p role="status">Menghubungkan sesi pemulihan.</p>',
     );
-    await establishRecovery(client, tokens);
+    await establishRecovery(null, tokens);
     ready = true;
     passwordForm();
   } catch (error) {

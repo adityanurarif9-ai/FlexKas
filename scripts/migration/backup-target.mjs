@@ -9,7 +9,7 @@ import path from "node:path";
 
 const databaseUrl = process.env.MIGRATION_TARGET_DATABASE_URL || process.env.DATABASE_URL || "";
 if (!databaseUrl) { console.error("BLOCKED: DATABASE_URL belum disetel."); process.exit(2); }
-const pgDump = process.env.PG_DUMP || "C:/Program Files/PostgreSQL/18/bin/pg_dump.exe";
+const pgDump = process.env.PG_DUMP || "pg_dump";
 const outDir = path.resolve(process.env.MIGRATION_BACKUP_DIR || ".local-data/migration/backups");
 await mkdir(outDir, { recursive: true });
 const stamp = new Date().toISOString().replace(/[:.]/g, "-");

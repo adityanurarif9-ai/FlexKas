@@ -17,6 +17,7 @@ import { createReminderRouter } from "./routes/reminders.js";
 import { createHealthRouter } from "./routes/health.js";
 
 const DEFAULT_ORIGINS = [
+  "https://flexkas.flexbox.web.id",
   "https://kas.flexboxstudio.site",
   "https://kas-flexbox.vercel.app",
   "http://127.0.0.1:5194",
@@ -34,7 +35,7 @@ function allowedOrigins(env) {
 }
 
 export function createRecoveryDelivery({ env = process.env } = {}) {
-  const origin = String(env.APP_ORIGIN || "https://kas.flexboxstudio.site").replace(/\/$/, "");
+  const origin = String(env.APP_ORIGIN || "https://flexkas.flexbox.web.id").replace(/\/$/, "");
   const endpoint = String(env.RECOVERY_DELIVERY_URL || "").trim();
   const debugLinks = String(env.RECOVERY_DEBUG_LINKS || "").toLowerCase() === "true";
 

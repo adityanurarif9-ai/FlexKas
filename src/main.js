@@ -20,6 +20,8 @@ import {
   changePassword,
   authMessage,
   apiRequest,
+  currentSession,
+  signOut,
 } from "./cloud.js";
 import { canManage, memberDues, duesForPeriod } from "./account-policy.js";
 import { showLogin, showLoading } from "./auth-ui.js";
@@ -1087,15 +1089,8 @@ async function bootAccounts() {
   runtime.loading = true;
   runtime.error = "";
   render();
-  if (!cloud) {
-    runtime.loading = false;
-    render();
-    return;
-  }
   try {
-    const { data, error } = await cloud.auth.getSession();
-    if (error) throw error;
-    await connectSession(data.session);
+    await connectSession(await currentSession());
   } catch (error) {
     runtime.loading = false;
     runtime.error = authMessage(error);
@@ -1140,12 +1135,12 @@ async function logoutAccount() {
   try {
     await disablePush(cloud);
   } catch {}
-  const { error } = await cloud.auth.signOut();
-  if (error) {
+  try {
+    await signOut();
+    await connectSession(null);
+  } catch (error) {
     toast(authMessage(error));
-    return;
   }
-  await connectSession(null);
 }
 function syncNote() {
   return `<div class="demo-note cloud-note"><span>${icon("shield")} Kas bersama · ${canEdit() ? "Fakhri dapat mengelola catatan" : "Akunmu hanya dapat melihat"}${runtime.updatedAt ? ` · Diperbarui ${new Date(runtime.updatedAt).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}` : ""}</span><button id="refresh-cloud">Muat ulang</button>${canEdit() ? '<button id="open-import">Impor Excel</button>' : ""}</div>`;
