@@ -1096,12 +1096,8 @@ async function bootAccounts() {
     runtime.error = authMessage(error);
     render();
   }
-  if (!stopAuthListener) {
-    const { data } = cloud.auth.onAuthStateChange((event, session) => {
-      queueMicrotask(() => connectSession(session).catch(() => {}));
-    });
-    stopAuthListener = () => data.subscription.unsubscribe();
-  }
+  // Cookie session has no browser-side auth event. Visibility/poll refresh keeps state current.
+  if (!stopAuthListener) stopAuthListener = () => {};
   if (!pollTimer)
     pollTimer = setInterval(() => {
       if (document.visibilityState === "visible") refreshCloud();

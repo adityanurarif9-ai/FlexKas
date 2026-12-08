@@ -1,19 +1,7 @@
-import { createClient } from "@supabase/supabase-js";
-import webpush from "web-push";
 import { timingSafeEqual } from "node:crypto";
-import { jakartaDate, reminderTargets } from "../src/account-policy.js";
-export function backend() {
-  const url = process.env.SUPABASE_URL,
-    key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key)
-    throw Object.assign(
-      new Error("Layanan akun belum dikonfigurasi pengelola."),
-      { status: 503 },
-    );
-  return createClient(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-}
+import { reminderTargets } from "../src/account-policy.js";
+
+// Legacy helper module. Runtime push work lives in server/services/push.js.
 export function authorizedCron(header, secret = process.env.CRON_SECRET) {
   if (!secret || secret.length < 32 || typeof header !== "string") return false;
   const expected = Buffer.from("Bearer " + secret),
