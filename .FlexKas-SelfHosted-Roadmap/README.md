@@ -30,7 +30,7 @@ Dokumentasi ini adalah pedoman kerja untuk mengubah FlexKas dari aplikasi yang t
 - Phase 1 — PostgreSQL 18 Foundation: `PASS` berdasarkan laporan proyek.
 - Phase 2 — Standalone Backend & Authentication: `PASS` untuk fondasi backend; integrasi frontend ke backend tetap menjadi pekerjaan Phase 3.
 - Phase 3 — PostgreSQL Integration & Feature Parity: `PASS` for implementation based on `.FlexKas-SelfHosted-Roadmap/reports/PHASE-3-IMPLEMENTATION-REPORT.md`; email, HTTPS browser/device flows remain staging validation.
-- Phase 4 — VPS Infrastructure & Coolify Setup: `BLOCKED` pending authenticated Coolify dashboard review of `localhost` Attention status and owner acknowledgement of shared VPS capacity. Read-only audit is complete; no Coolify resource has been created/deployed yet.
+- Phase 4 — VPS Infrastructure & Coolify Setup: `IN PROGRESS`; read-only audit and Compose prep are complete. `localhost` is Server Ready; Attention is caused by a Traefik update notice. Project/environment creation and deployment await secure dashboard access and owner acknowledgement of shared VPS capacity.
 - Phase 5 — Deployment, Domain & Production Release: `NOT STARTED`.
 
 Agent wajib memverifikasi ulang bukti pada repository/lingkungan yang sedang dikerjakan. Status di atas bukan izin untuk melewati test.

@@ -111,7 +111,7 @@ Browser testing pada HTTPS, pengiriman email recovery, dan push nyata ke perangk
 
 ## Status Phase 3
 
-Phase 3 implementasi berstatus **PASS** berdasarkan laporan dan pengujian aktual; pengiriman email recovery, browser staging berautentikasi, HTTPS, dan push perangkat masih validasi staging. Phase 4 audit VPS sudah berjalan tetapi resource Coolify belum dibuat. Database development lokal `FlexKas` tidak boleh di-reset.
+Phase 3 implementasi berstatus **PASS** berdasarkan laporan dan pengujian aktual; pengiriman email recovery, browser staging berautentikasi, HTTPS, dan push perangkat masih validasi staging. Phase 4 audit VPS dan konfigurasi Compose sudah disiapkan. Resource Coolify belum dibuat sambil menunggu konfirmasi bahwa beban staging berbagi VPS dengan Coolify/aplikasi existing. Database development lokal `FlexKas` tidak boleh di-reset.
 
 Folder [`.Migrasi-Postgre-Deploy-VPS/`](./.Migrasi-Postgre-Deploy-VPS/README.md) adalah arsip legacy. Jangan mengikuti langkah ekspor/impor Supabase atau menjalankan prosedur migrasi data di dalamnya.
 

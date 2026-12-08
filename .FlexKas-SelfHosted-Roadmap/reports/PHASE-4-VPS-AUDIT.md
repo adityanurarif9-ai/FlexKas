@@ -1,6 +1,6 @@
 # Phase 4 VPS audit
 
-Status: **AUDIT COMPLETE; Coolify `Attention required` explanation still needs dashboard review.** No VPS configuration or resource was changed during this audit.
+Status: **AUDIT COMPLETE.** No VPS configuration or resource was changed during this audit.
 
 ## Target and commit
 
@@ -23,10 +23,11 @@ Status: **AUDIT COMPLETE; Coolify `Attention required` explanation still needs d
 ## Coolify and existing resources
 
 - Coolify image/version: `coollabsio/coolify:4.7.10`.
-- Coolify proxy container healthy and listening on 80/443.
+- Coolify proxy container healthy and listening on 80/443; running Traefik `3.7.19` (`traefik:v3.7`). Dashboard's Attention menu says `Proxy Update available`; Coolify server is `Server Ready` and Sentinel is `In sync`.
+- The Attention notice is therefore a proxy update notice, not a failed server connection. No global proxy update/restart was attempted because it affects existing FlexBox services.
 - Existing projects: `FlexBox`, `My first project`, and `pocproj`; no `FlexKas` project existed at audit time. Existing projects were not changed.
 - Existing FlexBox production/staging app and PostgreSQL resource containers were running and reported healthy.
-- The Coolify server record is `localhost`, points to `host.docker.internal`, has `unreachable_count=0`, `is_validating=false`, and an empty validation log. This database metadata does not explain the dashboard's `Attention required` label. Login-gated dashboard review is still required before using this destination.
+- The Coolify server record is `localhost`, points to `host.docker.internal`, has `unreachable_count=0`, `is_validating=false`, and an empty validation log. The dashboard confirms this server is ready to host resources.
 
 ## Capacity decision
 
