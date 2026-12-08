@@ -29,6 +29,9 @@ test("runtime image ships every directory the server imports", async () => {
   // the host because the runtime stage has no host bind mount of the repo.
   assert.match(runtime, /^COPY scripts\/create-accounts\.mjs/m);
   assert.match(runtime, /^COPY scripts\/reset-password\.mjs/m);
+  // The team account replacement must also be runnable via `docker exec`.
+  assert.match(runtime, /^COPY scripts\/replace-accounts\.mjs/m);
+  assert.match(runtime, /^COPY server \.\/server$/m, "roster module must be in the image");
   assert.match(
     runtime,
     /chown -R node:node \/app\/\.local-data/,

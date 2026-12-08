@@ -14,6 +14,7 @@
     "icons": "node scripts/build-icons.mjs",
     "setup:accounts": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/create-accounts.mjs",
     "reset:password": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/reset-password.mjs",
+    "replace:accounts": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/replace-accounts.mjs",
     "setup:push": "node scripts/generate-push-keys.mjs",
     "test:migration": "node --test tests/migration.mjs tests/migration-pipeline.mjs"
   },

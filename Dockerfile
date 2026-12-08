@@ -27,6 +27,7 @@ COPY scripts/migrate-db.mjs ./scripts/migrate-db.mjs
 COPY scripts/create-accounts.mjs ./scripts/create-accounts.mjs
 COPY scripts/reset-password.mjs ./scripts/reset-password.mjs
 COPY scripts/link-recovery-emails.mjs ./scripts/link-recovery-emails.mjs
+COPY scripts/replace-accounts.mjs ./scripts/replace-accounts.mjs
 # The API process runs as the non-root `node` user but must own its working
 # directory so `docker exec` tooling can write the 0600 credential file into
 # /app/.local-data (Git-ignored, never part of the image).
