@@ -1,12 +1,10 @@
 # Phase 3 Owner Actions
 
-Status: **NEEDS OWNER ACTION**
+Status: **STAGING VALIDATION NEEDED; Phase 3 implementation gate passed.**
 
-1. Configure `RECOVERY_DELIVERY_URL` for real recovery email delivery, then test token delivery and expiry.
-2. Provide approved browser/staging HTTPS environment for E2E and service-worker cache checks.
-3. Provide approved test device for Web Push subscribe, send, unsubscribe, and expired-subscription cleanup.
-4. Review and approve fresh-start PostgreSQL policy. Historical Supabase wallet/transactions remain in Supabase and were not copied.
-5. Confirm opening balance separately. Current implementation does not invent or import opening balance.
-6. Activate five accounts using safe owner/bootstrap flow. Do not use legacy `setup:accounts` without reviewing its overwrite behavior.
+1. Configure recovery email delivery for an approved staging recipient and test recovery token delivery/expiry.
+2. Use the staging HTTPS URL and test account to exercise successful login/logout, wallet, reports, and workbook import in a browser.
+3. Provide an approved test device/browser for Web Push subscription, test notification, unsubscribe, and expired-subscription cleanup.
+4. Decide the staging opening balance and initial account setup when preparing test data; the current code does not invent historical balance or import Supabase data.
 
-Phase 4/5 intentionally untouched.
+These items do not change the Phase 3 implementation result. Phase 5 remains untouched.

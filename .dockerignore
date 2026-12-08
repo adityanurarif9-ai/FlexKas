@@ -1,0 +1,13 @@
+.git
+.github
+.vscode
+node_modules
+dist
+.local-data
+.env
+.env.*
+tests
+supabase
+.Migrasi-Postgre-Deploy-VPS
+.FlexKas-SelfHosted-Roadmap
+screenshots

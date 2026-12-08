@@ -15,7 +15,7 @@ Browser / PWA
 - **Backend:** Express, cookie sesi `HttpOnly`, password Argon2id, pembatasan percobaan login, validasi admin/viewer, notifikasi, pengingat, dan Web Push.
 - **Database:** PostgreSQL 18. Data kas disimpan sebagai snapshot JSONB dengan revision check; event transaksi dan status pengiriman notifikasi disimpan pada tabel PostgreSQL.
 - **Akses:** Fakhri adalah satu-satunya admin. Adit, Rainer, Kiandra, dan Bima hanya dapat melihat. Pendaftaran publik tidak tersedia.
-- **Domain rencana:** `https://flexkas.flexbox.web.id`; proxy harus meneruskan `/api/*` ke Express pada origin yang sama.
+- **Domain production final:** `https://flexkas.flexbox.web.id`. Jangan gunakan domain ini untuk staging atau mengubah DNS sebagai bagian Phase 4.
 
 Frontend runtime tidak menggunakan Supabase. Skema Supabase dan berkas historis terkait tidak menjadi jalur runtime atau sumber data deployment. Aplikasi PostgreSQL baru tidak mengimpor data kas dari Supabase; database development lokal tetap tersendiri.
 
@@ -111,6 +111,14 @@ Browser testing pada HTTPS, pengiriman email recovery, dan push nyata ke perangk
 
 ## Status Phase 3
 
-Phase 3 berfokus pada frontend standalone, kontrak API, PostgreSQL 18, dan parity fitur. Cutover deployment dan infrastruktur VPS adalah fase terpisah dan belum dijalankan dalam cakupan ini. Database development lokal `FlexKas` tidak boleh di-reset.
+Phase 3 implementasi berstatus **PASS** berdasarkan laporan dan pengujian aktual; pengiriman email recovery, browser staging berautentikasi, HTTPS, dan push perangkat masih validasi staging. Phase 4 audit VPS sudah berjalan tetapi resource Coolify belum dibuat. Database development lokal `FlexKas` tidak boleh di-reset.
 
 Folder [`.Migrasi-Postgre-Deploy-VPS/`](./.Migrasi-Postgre-Deploy-VPS/README.md) adalah arsip legacy. Jangan mengikuti langkah ekspor/impor Supabase atau menjalankan prosedur migrasi data di dalamnya.
+
+## VPS staging via Coolify
+
+Root `docker-compose.yml` adalah source deployment Git-based di Coolify (branch `main`, build context `.`). Stack membangun frontend Vite menjadi Nginx static image, meneruskan `/api/*` ke API, menjalankan migration job terpisah dengan role `flexkas_migrator`, dan menjalankan API dengan role runtime `flexkas_api`. PostgreSQL 18 memakai image `postgres:18.7-bookworm` dan named volume khusus di mount parent `/var/lib/postgresql`.
+
+Di Coolify buat Project `FlexKas` dan Environment `staging`, lalu tambahkan Docker Compose Application dari repository. Gunakan `docker-compose.yml` pada root. Set `APP_ORIGIN` ke HTTPS staging URL yang bukan domain production, lalu masukkan seluruh password role melalui secret store sesuai [matriks environment](./.FlexKas-SelfHosted-Roadmap/06-ENVIRONMENT-SECRETS-MATRIX.md). Gunakan password acak hex agar aman dipakai di `DATABASE_URL`. Jangan menjalankan scheduler atau mengisi recovery/VAPID secrets sebelum provider dan perangkat staging disiapkan.
+
+Compose tidak memublikasikan port database/API dan memisahkan database pada network internal. API berada pada network aplikasi untuk menerima proxy dan outbound provider. Batas sumber daya awal ada pada Compose; ukur pemakaian nyata setelah deploy. Laporan audit/setup/validasi Phase 4 berada di [folder roadmap self-hosted](./.FlexKas-SelfHosted-Roadmap/reports/).

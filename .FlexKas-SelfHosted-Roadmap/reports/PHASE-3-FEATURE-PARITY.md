@@ -1,20 +1,17 @@
 # Phase 3 Feature Parity
 
-Status: **NOT VERIFIED**
+Status: **PASS for standalone API/data-path implementation; staging-only integrations are transparently pending.**
 
-| Area | Status | Evidence / blocker |
+| Area | Status | Evidence / boundary |
 |---|---|---|
-| Auth/session/logout | PASS in automated tests | Cookie session tests pass |
-| Viewer/admin authorization | PASS in automated tests | API authorization tests pass |
-| Wallet CAS/revision | PASS in PostgreSQL test | `npm run test:db` |
-| Dues/business rules | PASS in automated tests | Unit/integration suite passes |
-| Notifications/inbox | PASS in automated tests | Notification suite passes |
-| Push mock/idempotency | PASS in automated tests | Push tests pass |
-| Recovery token flow | PASS in automated tests | Delivery remains unavailable |
-| Recovery email delivery | NEEDS OWNER ACTION | Configure `RECOVERY_DELIVERY_URL` |
-| Browser/E2E | NEEDS OWNER ACTION | Browser environment not available |
-| Real device push | NEEDS OWNER ACTION | Approved test device required |
-| PWA HTTPS behavior | NEEDS OWNER ACTION | Staging belongs to Phase 4/5 |
-| Excel import/report UI | NOT VERIFIED | Requires browser/manual QA |
+| Auth/session/logout and authorization | PASS | Cookie, Origin, and role tests; local browser negative-login check only. |
+| Wallet and revision/CAS writes | PASS | Genuine PostgreSQL 18.6 test; transaction rolled back. |
+| Transactions, dues, reports | PASS | Business-rule and transaction-notification tests; successful authenticated browser flow pending staging credentials. |
+| Excel import | PASS for parser/validation/API contract | Unit tests cover workbook validation and stale totals; manual file-picker flow not browser-tested. |
+| Notification inbox | PASS | Standalone API/repository tests. |
+| Reminder and transaction notifications | PASS for backend paths | Idempotency/authorization tests; actual scheduled delivery is disabled pending staging. |
+| Push subscription ownership/removal | PASS for API contract | Tests prove session identity controls ownership; HTTPS/device delivery pending. |
+| Password recovery | PASS for standalone token/API flow | Local unknown-address generic-response check; email delivery and real token completion require staging provider. |
+| Supabase runtime dependency | PASS | No runtime SDK/client/query calls in `src`, `server`, or `api`; production npm tree is empty. |
 
-Fresh-start policy remains active. Supabase historical data is not migrated.
+Phase 3 does not claim email delivery, HTTPS/PWA behavior, or device-push results. The local development database and data were retained. No Supabase data was imported.
