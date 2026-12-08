@@ -6,7 +6,13 @@
 
 services:
   postgres:
-    image: postgres:18.7-bookworm
+    # The init SQL is baked into the image (see docker/postgres.Dockerfile).
+    # A bind mount of ./docker/postgres-init/... breaks under Coolify because
+    # compose runs with --project-directory pointing at its own app directory.
+    build:
+      context: .
+      dockerfile: docker/postgres.Dockerfile
+    image: flexkas-postgres:18.7
     restart: unless-stopped
     environment:
       POSTGRES_DB: flexkas
@@ -15,7 +21,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?set POSTGRES_ADMIN_PASSWORD in Coolify}
       POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
       PGDATA: /var/lib/postgresql/18/docker
-      # Read by docker/postgres-init/01-flexkas-roles.sql on first initialisation.
+      # Read by /docker-entrypoint-initdb.d/01-flexkas-roles.sql on first
+      # initialisation of an empty data directory.
       FLEXKAS_OWNER_PASSWORD: ${FLEXKAS_OWNER_PASSWORD:?set FLEXKAS_OWNER_PASSWORD in Coolify}
       FLEXKAS_MIGRATOR_PASSWORD: ${FLEXKAS_MIGRATOR_PASSWORD:?set FLEXKAS_MIGRATOR_PASSWORD in Coolify}
       FLEXKAS_API_PASSWORD: ${FLEXKAS_API_PASSWORD:?set FLEXKAS_API_PASSWORD in Coolify}
@@ -24,7 +31,6 @@ services:
       # Mount the parent directory: PostgreSQL 18 keeps data in a major-version
       # subdirectory, so mounting PGDATA itself breaks `docker compose down/up`.
       - flexkas-postgres:/var/lib/postgresql
-      - ./docker/postgres-init/01-flexkas-roles.sql:/docker-entrypoint-initdb.d/01-flexkas-roles.sql:ro
     networks:
       - database
     healthcheck:

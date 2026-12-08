@@ -50,8 +50,37 @@ test("compose keeps PostgreSQL private and persistent", () => {
   assert.doesNotMatch(postgres, /^\s*ports:/m, "PostgreSQL must not publish host ports");
   assert.match(postgres, /flexkas-postgres:\/var\/lib\/postgresql/);
   assert.match(postgres, /^      - database$/m, "PostgreSQL joins the internal database network");
+  assert.doesNotMatch(postgres, /^\s*-\s*\.\/docker\/postgres-init/m, "no host bind mount of init SQL");
+  assert.match(postgres, /dockerfile: docker\/postgres\.Dockerfile/);
   assert.match(compose, /^  database:\n    internal: true$/m);
   assert.doesNotMatch(compose, /^\s*ports:/m, "no service may publish host ports behind Coolify");
+});
+
+test("postgres image bakes in the role provisioning script", async () => {
+  const postgresDockerfile = await readFile(
+    new URL("../docker/postgres.Dockerfile", import.meta.url),
+    "utf8",
+  );
+  assert.match(postgresDockerfile, /^FROM postgres:18\.7-bookworm$/m);
+  assert.match(
+    postgresDockerfile,
+    /^COPY docker\/postgres-init\/01-flexkas-roles\.sql \/docker-entrypoint-initdb\.d\/01-flexkas-roles\.sql$/m,
+  );
+  const rolesSql = await readFile(
+    new URL("../docker/postgres-init/01-flexkas-roles.sql", import.meta.url),
+    "utf8",
+  );
+  // \getenv is what lets the entrypoint read the compose-provided passwords
+  // instead of relying on (unsupported) ${VAR} expansion inside SQL.
+  for (const line of [
+    "\\getenv owner_password FLEXKAS_OWNER_PASSWORD",
+    "\\getenv migrator_password FLEXKAS_MIGRATOR_PASSWORD",
+    "\\getenv api_password FLEXKAS_API_PASSWORD",
+    "\\getenv backup_password FLEXKAS_BACKUP_PASSWORD",
+  ]) {
+    assert.ok(rolesSql.includes(line), `missing: ${line}`);
+  }
+  assert.ok(!rolesSql.includes("${"), "SQL must not rely on shell-style ${VAR} expansion");
 });
 
 test("compose wires health-gated startup and automatic restarts", () => {
