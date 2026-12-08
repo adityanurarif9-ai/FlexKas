@@ -1,5 +1,8 @@
 # 06 — Phase 4: PostgreSQL 18 Production di VPS dan Coolify
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 ## Tujuan
 
 Mempersiapkan infrastruktur production pada VPS Ubuntu 24.04 melalui Coolify tanpa mengarahkan aplikasi live sebelum deployment diverifikasi.

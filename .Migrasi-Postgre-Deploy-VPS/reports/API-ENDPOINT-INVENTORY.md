@@ -1,5 +1,8 @@
 # API ENDPOINT INVENTORY (current) + TARGET CONTRACT
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 ## 1. Endpoint Vercel saat ini
 
 | Method | Path | File | Auth | Body | Sukses | Error |

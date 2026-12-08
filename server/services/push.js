@@ -13,7 +13,7 @@ function pushOptions() {
     urgency: "normal",
     timeout: 10000,
     vapidDetails: {
-      subject: process.env.VAPID_SUBJECT || "https://kas-flexbox.vercel.app",
+      subject: process.env.VAPID_SUBJECT || "https://flexkas.flexbox.web.id",
       publicKey: process.env.VAPID_PUBLIC_KEY,
       privateKey: process.env.VAPID_PRIVATE_KEY,
     },

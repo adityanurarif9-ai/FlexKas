@@ -1,5 +1,8 @@
 # 04 — Phase 2: Backend API, Authentication, dan Supabase Decoupling
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 ## Tujuan
 
 Membangun backend Node.js permanen sebagai satu-satunya pintu akses database. Lepaskan frontend/API dari Supabase SDK setelah seluruh pengganti siap dan test lulus.

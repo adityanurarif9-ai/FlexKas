@@ -1,5 +1,7 @@
 # Mengaktifkan akun dan pengingat FlexKas
 
+> **LEGACY — arsip instruksi Supabase/Vercel yang sudah tidak berlaku. Jangan ikuti langkah setup, kredensial, atau deploy pada dokumen ini. Gunakan README utama untuk arsitektur standalone PostgreSQL 18.**
+
 Kode sudah disiapkan. Akun, kas bersama, dan pengingat baru aktif setelah langkah di bawah selesai. Gunakan **proyek Supabase baru khusus FlexKas**, terpisah dari SakuPintar. Tidak ada password bawaan atau akun demo yang dapat melewati login.
 
 ## 1. Buat database tim

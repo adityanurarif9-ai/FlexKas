@@ -1,5 +1,8 @@
 # LOCAL INFRASTRUCTURE CHECKLIST (Windows + PostgreSQL 18)
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Diperiksa otomatis dari environment agent pada 2026-12-07.
 
 ## 1. Hasil pemeriksaan aktual

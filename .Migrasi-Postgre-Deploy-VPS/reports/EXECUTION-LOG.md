@@ -1,5 +1,8 @@
 # EXECUTION LOG
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Catatan kronologis pekerjaan migrasi. Tanpa secret, tanpa data keuangan.
 
 ---

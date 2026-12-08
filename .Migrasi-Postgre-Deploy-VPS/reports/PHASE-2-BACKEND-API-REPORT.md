@@ -1,5 +1,8 @@
 # PHASE 2 — Backend API, Auth & Supabase Decoupling
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Status: `PASS` (backend selesai & teruji live; **frontend sengaja belum dipindah** — lihat §7)
 Tanggal: 2026-12-08
 

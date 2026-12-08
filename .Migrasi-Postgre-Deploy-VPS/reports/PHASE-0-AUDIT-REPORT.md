@@ -1,5 +1,8 @@
 # PHASE 0 — Repository & Infrastructure Audit Report
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Status: `PASS` (audit selesai; lihat catatan environment di bagian 8)
 Tanggal: 2026-12-07
 Agent: senior backend/db/devops audit

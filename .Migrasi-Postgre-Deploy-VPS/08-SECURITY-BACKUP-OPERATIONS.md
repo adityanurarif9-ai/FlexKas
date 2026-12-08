@@ -1,5 +1,8 @@
 # 08 — Security, Backup, dan Operational Runbook
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Berlaku selama development, staging, dan production.
 
 ## 1. Secrets inventory

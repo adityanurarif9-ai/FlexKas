@@ -52,7 +52,7 @@ function requestForm(error = "") {
     button.textContent = "Mengirim…";
     error.textContent = "";
     try {
-      await requestRecovery(null, form.elements.email.value);
+      await requestRecovery(form.elements.email.value);
       shell(
         "Periksa Gmail kamu",
         "Jika Gmail tersebut terhubung ke akun FlexKas, tautan pemulihan akan dikirim ke sana.",
@@ -66,7 +66,7 @@ function requestForm(error = "") {
     }
   };
 }
-function passwordForm() {
+function passwordForm(token) {
   shell(
     "Buat password baru",
     "Gunakan minimal 12 karakter dan simpan passwordmu dengan aman.",
@@ -88,7 +88,7 @@ function passwordForm() {
     error.textContent = "";
     try {
       await completeRecovery(
-        null,
+        token,
         form.elements.password.value,
         form.elements.confirmation.value,
       );
@@ -116,9 +116,9 @@ async function boot() {
       "Tunggu sebentar.",
       '<p role="status">Menghubungkan sesi pemulihan.</p>',
     );
-    await establishRecovery(null, tokens);
+    const recovery = await establishRecovery(tokens);
     ready = true;
-    passwordForm();
+    passwordForm(recovery.token);
   } catch (error) {
     requestForm(message(error));
   }

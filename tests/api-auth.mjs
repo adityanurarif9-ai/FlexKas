@@ -121,7 +121,7 @@ test("mutations reject untrusted origins while same-origin and allowlisted origi
       server.origin,
       "/api/auth/login",
       { login: "fakhri", password: PASSWORD },
-      { Origin: "https://kas.flexboxstudio.site" },
+      { Origin: "https://flexkas.flexbox.web.id" },
     );
     assert.equal(allowed.status, 200);
   } finally {

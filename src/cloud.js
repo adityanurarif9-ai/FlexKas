@@ -1,8 +1,7 @@
 import { loginEmail, validatePassword } from "./account-policy.js";
 
-const apiBase = import.meta.env.VITE_API_BASE_URL || "";
+const apiBase = import.meta.env?.VITE_API_BASE_URL || "";
 export const cloudConfigured = true;
-export const cloud = { standalone: true };
 const endpoint = (path) => `${apiBase}${path}`;
 
 async function request(path, method = "GET", body) {

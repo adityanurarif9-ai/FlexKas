@@ -1,5 +1,8 @@
 # 07 — Phase 5: Deployment, Cutover, dan Rollback
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 ## Tujuan
 
 Merilis FlexKas mandiri ke production VPS dengan downtime terkendali, data terverifikasi, dan jalur rollback yang jelas.

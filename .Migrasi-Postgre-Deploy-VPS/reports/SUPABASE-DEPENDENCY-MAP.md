@@ -1,5 +1,8 @@
 # SUPABASE DEPENDENCY MAP
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Semua lokasi pemakaian Supabase pada commit `8256765`, beserta pengganti pada infrastruktur mandiri.
 
 ## A. Frontend (browser bundle)

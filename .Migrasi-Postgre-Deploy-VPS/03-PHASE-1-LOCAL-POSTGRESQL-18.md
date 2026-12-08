@@ -1,5 +1,8 @@
 # 03 — Phase 1: Local PostgreSQL 18 Foundation
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 ## Tujuan
 
 Menyiapkan database development lokal pada PostgreSQL 18 Windows dan membangun schema PostgreSQL mandiri. Fase ini tidak mengubah production dan belum melakukan cutover data.

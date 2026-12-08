@@ -1,5 +1,8 @@
 # 00 — Operating Rules untuk AI Coding Agents
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Dokumen ini wajib dibaca sebelum agent melakukan tindakan apa pun pada repository FlexKas.
 
 ## 1. Tanggung jawab agent

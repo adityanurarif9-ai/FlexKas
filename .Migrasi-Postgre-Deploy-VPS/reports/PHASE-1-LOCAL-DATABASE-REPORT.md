@@ -1,5 +1,8 @@
 # PHASE 1 — Local PostgreSQL 18 Foundation
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Status: `PASS`
 Tanggal: 2026-12-08
 

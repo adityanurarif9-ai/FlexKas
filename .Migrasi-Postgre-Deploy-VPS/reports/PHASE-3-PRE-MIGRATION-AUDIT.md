@@ -1,5 +1,8 @@
 # PHASE 3 — Pre-Migration Safety Audit
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Status: `BLOCKED`
 Tanggal: 2026-12-08
 

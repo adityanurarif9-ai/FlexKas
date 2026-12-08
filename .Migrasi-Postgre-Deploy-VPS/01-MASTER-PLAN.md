@@ -1,5 +1,8 @@
 # 01 — Master Plan Migrasi FlexKas ke PostgreSQL dan VPS
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 ## Status terkini
 
 Phase 3: `BLOCKED`. Tooling migrasi dan synthetic regression lulus; source Supabase belum dapat diakses, sehingga real export/import/reconciliation/restore belum boleh diklaim selesai. Lihat `reports/PHASE-3-EXIT-REVIEW.md`.

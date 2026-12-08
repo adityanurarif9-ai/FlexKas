@@ -1,5 +1,8 @@
 # Phase 3 Feature Parity Report
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Status: `BLOCKED` for migrated production parity; synthetic checks `PASS`
 Tanggal: 2026-12-08
 

@@ -1,5 +1,8 @@
 # SECURITY RISK REGISTER
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Diurutkan berdasarkan dampak terhadap **integritas data keuangan** dan keamanan autentikasi.
 
 | ID | Risiko | Lokasi | Dampak | Mitigasi wajib (target) |

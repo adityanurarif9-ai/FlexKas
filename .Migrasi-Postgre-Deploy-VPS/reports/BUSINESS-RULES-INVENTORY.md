@@ -1,5 +1,8 @@
 # BUSINESS RULES INVENTORY
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Aturan bisnis yang tidak boleh berubah selama migrasi. Referensi file/baris pada commit `8256765`.
 
 ## 1. Anggota & akses

@@ -1,5 +1,8 @@
 # 05 — Phase 3: Data Migration & Feature Parity
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Status: `BLOCKED` — tooling and synthetic pipeline complete; real Supabase export, PostgreSQL 18 rehearsal import, production reconciliation, and restore rehearsal await owner-provided source credentials and separate rehearsal databases. See `reports/PHASE-3-EXIT-REVIEW.md`.
 
 ## Tujuan

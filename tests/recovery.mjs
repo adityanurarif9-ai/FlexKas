@@ -6,7 +6,6 @@ import {
   requestRecovery,
   establishRecovery,
   completeRecovery,
-  RECOVERY_REDIRECT,
 } from "../src/recovery.js";
 import { loginEmail, canManage } from "../src/account-policy.js";
 test("Gmail login normalization never grants a team role", () => {
@@ -24,75 +23,50 @@ test("Gmail login normalization never grants a team role", () => {
 test("recovery requires complete recovery tokens and rejects expired or unrelated callbacks", () => {
   assert.equal(recoveryTokens(""), null);
   assert.deepEqual(
-    recoveryTokens("#type=recovery&access_token=a&refresh_token=b"),
-    { access_token: "a", refresh_token: "b" },
+    recoveryTokens("#token=one-time-token"),
+    { token: "one-time-token" },
   );
   for (const hash of [
     "#type=recovery",
-    "#type=signup&access_token=a&refresh_token=b",
+    "#type=recovery&access_token=a&refresh_token=b",
     "#error=access_denied&error_code=otp_expired",
   ])
     assert.throws(() => recoveryTokens(hash));
 });
-test("reset requests use the fixed trusted redirect and propagate delivery failure", async () => {
-  let args;
-  const client = {
-    auth: {
-      resetPasswordForEmail: async (...a) => {
-        args = a;
-        return { error: null };
-      },
-    },
+test("recovery request, verification, and password change use standalone API endpoints", async () => {
+  const calls = [];
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (path, options) => {
+    calls.push({ path, options, body: JSON.parse(options.body) });
+    return new Response(JSON.stringify({ ok: true }), { status: 200 });
   };
-  await requestRecovery(client, " Person@gmail.com ");
-  assert.deepEqual(args, [
-    "person@gmail.com",
-    { redirectTo: RECOVERY_REDIRECT },
-  ]);
-  client.auth.resetPasswordForEmail = async () => ({
-    error: new Error("delivery failed"),
-  });
-  await assert.rejects(
-    requestRecovery(client, "person@gmail.com"),
-    /delivery failed/,
-  );
+  try {
+    await requestRecovery(" Person@gmail.com ");
+    const token = await establishRecovery({ token: "one-time-token" });
+    await completeRecovery(token.token, "Password123456", "Password123456");
+    assert.deepEqual(calls.map(({ path }) => path), [
+      "/api/auth/recovery/request",
+      "/api/auth/recovery/verify",
+      "/api/auth/recovery/complete",
+    ]);
+    assert.equal(calls[0].body.email, "person@gmail.com");
+    assert.equal(calls[1].body.token, "one-time-token");
+    assert.equal(calls[2].body.token, "one-time-token");
+    assert.equal(calls[2].body.password, "Password123456");
+    assert.equal(calls.every(({ options }) => options.credentials === "include"), true);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
-test("recovery verifies server identity before offering password update", async () => {
-  let updates = 0;
-  const client = {
-    auth: {
-      setSession: async () => ({ data: { session: {} }, error: null }),
-      getUser: async () => ({
-        data: { user: null },
-        error: new Error("invalid"),
-      }),
-      updateUser: async () => {
-        updates++;
-        return { error: null };
-      },
-    },
-  };
-  await assert.rejects(
-    establishRecovery(client, { access_token: "x", refresh_token: "y" }),
-    /tidak valid/,
-  );
-  await assert.rejects(
-    completeRecovery(client, "Password123456", "Password123456"),
-    /berakhir/,
-  );
-  assert.equal(updates, 0);
-  client.auth.getUser = async () => ({
-    data: { user: { id: "member" } },
-    error: null,
-  });
-  await assert.rejects(
-    completeRecovery(client, "short", "short"),
-    /12 karakter/,
-  );
-  await assert.rejects(
-    completeRecovery(client, "Password123456", "different"),
-    /belum sama/,
-  );
-  await completeRecovery(client, "Password123456", "Password123456");
-  assert.equal(updates, 1);
+
+test("recovery reports API errors and validates password before sending", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({ error: "expired" }), { status: 410 });
+  try {
+    await assert.rejects(establishRecovery({ token: "expired" }), /expired/);
+    await assert.rejects(completeRecovery("t", "short", "short"), /12 karakter/);
+    await assert.rejects(completeRecovery("t", "Password123456", "different"), /belum sama/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });

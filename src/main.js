@@ -12,7 +12,6 @@ import { annualReportData } from "./annual-report.js";
 import { annualReportView, annualReportCsv } from "./annual-view.js";
 import { openDuesPayment } from "./dues-payment-ui.js";
 import {
-  cloud,
   cloudConfigured,
   signIn,
   readSnapshot,
@@ -146,7 +145,7 @@ async function save(next) {
     if (generation !== runtime.generation) return false;
     applySnapshot(result);
     try {
-      await apiRequest("/api/transaction-notifications");
+      await apiRequest("/api/transaction-notifications/process");
       await refreshNotifications();
     } catch {
       /* Cash and inbox events are already committed; push delivery can retry. */
@@ -796,7 +795,7 @@ function teamSettings() {
   openModal(
     "Akun FlexKas",
     runtime.session?.user.email || profile.login_email,
-    `<div class="account-identity">${avatar({ name: profile.display_name })}<div><strong>${esc(profile.display_name)}</strong><span>${esc(profile.display_role)} · ${canEdit() ? "Admin" : "Lihat saja"}</span></div></div><div class="account-sync"><span>Kas bersama</span><strong>Terhubung ke Supabase</strong></div><div class="account-actions"><button class="btn" id="account-password">Ganti password</button><button class="btn" id="account-refresh">Muat ulang kas</button><button class="btn" id="account-install">Pasang di layar utama</button>${canEdit() ? '<button class="btn" id="account-backup">Unduh cadangan kas JSON</button><button class="btn" id="account-reminders">Pengingat anggota di Iuran Tim</button>' : '<button class="btn" id="account-notifications">Buka Notifikasi</button>'}</div><p class="form-hint reminder-account-note">${canEdit() ? "Kirim pengingat atau tes per orang melalui Iuran Tim. Tes tetap bisa diterima ketika sudah lunas." : "Pengingat diatur dan dikirim Fakhri. Kamu hanya menerima pesan di menu Notifikasi dan mengizinkan perangkatmu sendiri."}</p>${canEdit() && localArchive && !localArchive.demo && localArchive.transactions?.length ? `<button class="btn" id="import-local">Tinjau ${localArchive.transactions.length} transaksi dari perangkat ini</button>` : ""}<button class="btn danger account-logout" id="account-logout">Keluar dari akun</button>`,
+    `<div class="account-identity">${avatar({ name: profile.display_name })}<div><strong>${esc(profile.display_name)}</strong><span>${esc(profile.display_role)} · ${canEdit() ? "Admin" : "Lihat saja"}</span></div></div><div class="account-sync"><span>Kas bersama</span><strong>Terhubung ke PostgreSQL 18</strong></div><div class="account-actions"><button class="btn" id="account-password">Ganti password</button><button class="btn" id="account-refresh">Muat ulang kas</button><button class="btn" id="account-install">Pasang di layar utama</button>${canEdit() ? '<button class="btn" id="account-backup">Unduh cadangan kas JSON</button><button class="btn" id="account-reminders">Pengingat anggota di Iuran Tim</button>' : '<button class="btn" id="account-notifications">Buka Notifikasi</button>'}</div><p class="form-hint reminder-account-note">${canEdit() ? "Kirim pengingat atau tes per orang melalui Iuran Tim. Tes tetap bisa diterima ketika sudah lunas." : "Pengingat diatur dan dikirim Fakhri. Kamu hanya menerima pesan di menu Notifikasi dan mengizinkan perangkatmu sendiri."}</p>${canEdit() && localArchive && !localArchive.demo && localArchive.transactions?.length ? `<button class="btn" id="import-local">Tinjau ${localArchive.transactions.length} transaksi dari perangkat ini</button>` : ""}<button class="btn danger account-logout" id="account-logout">Keluar dari akun</button>`,
   );
   $("#account-backup")?.addEventListener("click", () =>
     download(
@@ -1129,7 +1128,7 @@ async function refreshCloud(force = false) {
 async function logoutAccount() {
   dismissReminderAlarm();
   try {
-    await disablePush(cloud);
+    await disablePush();
   } catch {}
   try {
     await signOut();
@@ -1427,7 +1426,7 @@ function bindNotificationControls() {
     const button = event.currentTarget;
     button.disabled = true;
     try {
-      await enablePush(cloud, runtime.profile);
+      await enablePush(runtime.profile);
       toast("Perangkat ini siap menerima notifikasi dari Fakhri.");
       render();
     } catch (error) {

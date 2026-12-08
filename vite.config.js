@@ -1,2 +1,9 @@
 import {defineConfig} from 'vite';
-export default defineConfig({build:{rollupOptions:{input:{app:'index.html',recovery:'reset-password.html'}}}});
+export default defineConfig({
+  server: {
+    proxy: {
+      "/api": { target: "http://127.0.0.1:8787", changeOrigin: false },
+    },
+  },
+  build: { rollupOptions: { input: { app: "index.html", recovery: "reset-password.html" } } },
+});

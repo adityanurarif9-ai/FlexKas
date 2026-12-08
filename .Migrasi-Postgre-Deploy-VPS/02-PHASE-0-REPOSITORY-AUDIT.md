@@ -1,5 +1,8 @@
 # 02 — Phase 0: Repository & Infrastructure Audit
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 ## Tujuan
 
 Memahami repository aktual dan seluruh dependensi Supabase sebelum mengubah arsitektur. Fase ini bersifat dominan read-only. Jangan mulai mengganti kode ketika inventaris belum lengkap.

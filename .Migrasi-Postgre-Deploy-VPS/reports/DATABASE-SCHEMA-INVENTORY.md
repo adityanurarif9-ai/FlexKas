@@ -1,5 +1,8 @@
 # DATABASE SCHEMA INVENTORY (Supabase source)
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Sumber: `supabase/001_team_accounts.sql`, `supabase/002_team_display_roles.sql`, `supabase/migrations/20261203125817_transaction_notifications.sql`.
 
 ## 1. Tabel

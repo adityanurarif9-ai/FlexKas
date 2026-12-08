@@ -1,5 +1,8 @@
 # 09 — Membuat Database FlexKas pada PostgreSQL 18 Windows
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 ## Tujuan
 
 Panduan manual membuat database development bernama `FlexKas` pada PostgreSQL 18 Windows yang sudah terpasang dan dikelola dengan pgAdmin 4.

@@ -1,5 +1,8 @@
 # Pre-Migration Backup Report
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Status: `PASS` for backup creation and checksum; restore rehearsal `BLOCKED`
 Tanggal: 2026-12-08
 

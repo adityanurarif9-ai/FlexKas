@@ -1,7 +1,6 @@
 import { Router } from "express";
-import { requireAdmin, requireProfile } from "../http.js";
+import { requireProfile } from "../http.js";
 import { allowedEndpoint } from "../push.js";
-import { ACCOUNT_KEYS } from "../../src/account-policy.js";
 
 function subscriptionBody(body) {
   const endpoint = String(body?.endpoint ?? "").trim();
@@ -33,16 +32,6 @@ export function createPushRouter({ repo }) {
       return res.status(400).json({ error: "Perangkat tidak valid." });
     await repo.deletePushSubscriptionByEndpoint(profile.user_id, endpoint);
     return res.json({ ok: true });
-  });
-
-  // Legacy alias kept until the frontend fully moves off /api/push-test.
-  router.post("/push-test", async (req, res) => {
-    const profile = requireAdmin(req);
-    const memberKey = String(req.body?.memberKey ?? profile.member_key);
-    if (!ACCOUNT_KEYS.includes(memberKey))
-      return res.status(400).json({ error: "Akun tujuan tidak valid." });
-    const { sendTestReminder } = await import("../services/notifications.js");
-    return res.json(await sendTestReminder(repo, profile, memberKey));
   });
 
   return router;

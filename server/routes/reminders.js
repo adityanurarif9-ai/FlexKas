@@ -25,13 +25,7 @@ export function createReminderRouter({ repo }) {
     return res.json(await sendTestReminder(repo, profile, memberKey));
   });
 
-  router.post("/reminders", async (req, res) => {
-    const profile = requireAdmin(req);
-    requireReminderAdmin(profile);
-    return res.json(await processReminders(repo, reminderRequest(req.body)));
-  });
-
-  // Scheduler entry point. Vercel cron uses GET; internal jobs can use POST.
+  // Invoke this route from a protected self-hosted scheduler.
   router.get("/internal/jobs/reminders", async (req, res) => {
     if (!authorizedCron(req.headers.authorization))
       return res.status(401).json({ error: "Jadwal tidak terverifikasi." });
@@ -41,11 +35,6 @@ export function createReminderRouter({ repo }) {
   });
 
   router.post("/transaction-notifications/process", async (req, res) => {
-    requireAdmin(req);
-    return res.json(await processTransactionNotices(repo));
-  });
-
-  router.post("/transaction-notifications", async (req, res) => {
     requireAdmin(req);
     return res.json(await processTransactionNotices(repo));
   });

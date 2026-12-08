@@ -1,5 +1,8 @@
 # Data Mapping Report — Phase 3
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Status: `BLOCKED` (tooling ready; real source export unavailable)
 Tanggal: 2026-12-08
 

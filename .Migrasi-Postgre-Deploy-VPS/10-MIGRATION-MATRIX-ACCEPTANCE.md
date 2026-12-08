@@ -1,5 +1,8 @@
 # 10 — Migration Matrix & Acceptance Criteria
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Gunakan matriks ini sebagai release checklist. Simpan bukti test/log internal tanpa secret atau data keuangan pribadi.
 
 ## 1. Platform dan arsitektur

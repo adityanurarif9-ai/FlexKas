@@ -1,5 +1,20 @@
 import { apiRequest } from "./cloud.js";
-const publicKey = import.meta.env.VITE_VAPID_PUBLIC_KEY || "";
+const publicKey = import.meta.env?.VITE_VAPID_PUBLIC_KEY || "";
+export function pushSubscriptionBody(subscription) {
+  const value = subscription?.toJSON?.();
+  if (!subscription?.endpoint || !value?.keys?.p256dh || !value?.keys?.auth)
+    throw new Error("Data perangkat untuk notifikasi tidak lengkap.");
+  return {
+    endpoint: subscription.endpoint,
+    p256dh: value.keys.p256dh,
+    auth: value.keys.auth,
+  };
+}
+export const registerPushSubscription = (subscription, request = apiRequest) =>
+  request("/api/push/subscriptions", "POST", pushSubscriptionBody(subscription));
+export const deletePushSubscription = (subscription, request = apiRequest) =>
+  request("/api/push/subscriptions", "DELETE", { endpoint: subscription.endpoint });
+
 function keyBytes(value) {
   const s = value.replace(/-/g, "+").replace(/_/g, "/");
   return Uint8Array.from(atob(s + "=".repeat((4 - (s.length % 4)) % 4)), (c) =>
@@ -13,12 +28,12 @@ function boundUser() {
     return null;
   }
 }
-export async function enablePush(client, profile) {
+export async function enablePush(profile) {
   if (!publicKey)
     throw new Error("Pengingat HP belum diaktifkan oleh pengelola.");
   if (import.meta.env.DEV)
     throw new Error(
-      "Buka https://kas-flexbox.vercel.app dari HP untuk mengaktifkan notifikasi.",
+      "Buka FlexKas melalui HTTPS di HP untuk mengaktifkan notifikasi.",
     );
   if (
     !window.isSecureContext ||
@@ -66,19 +81,9 @@ export async function enablePush(client, profile) {
     userVisibleOnly: true,
     applicationServerKey: keyBytes(publicKey),
   });
-  const serialized = subscription.toJSON();
-  const { error } = await client
-    .from("flex_push_subscriptions")
-    .upsert(
-      {
-        user_id: profile.user_id,
-        endpoint: subscription.endpoint,
-        p256dh: serialized.keys.p256dh,
-        auth: serialized.keys.auth,
-      },
-      { onConflict: "endpoint" },
-    );
-  if (error) {
+  try {
+    await registerPushSubscription(subscription);
+  } catch {
     await subscription.unsubscribe().catch(() => {});
     throw new Error(
       "Izin browser sudah ada, tetapi perangkat belum terdaftar. Coba aktifkan lagi.",
@@ -89,25 +94,31 @@ export async function enablePush(client, profile) {
   } catch {}
   return true;
 }
-export async function disablePush(client) {
+export async function disablePush() {
   if (!("serviceWorker" in navigator)) return;
   const registration = await navigator.serviceWorker.getRegistration("/");
   const sub = await registration?.pushManager?.getSubscription();
   if (sub) {
+    let removalError;
+    try {
+      await deletePushSubscription(sub);
+    } catch (error) {
+      removalError = error;
+    }
     await sub.unsubscribe();
-    await client
-      .from("flex_push_subscriptions")
-      .delete()
-      .eq("endpoint", sub.endpoint);
+    try {
+      localStorage.removeItem("flexkas:push-user");
+    } catch {}
+    if (removalError) throw removalError;
   }
   try {
     localStorage.removeItem("flexkas:push-user");
   } catch {}
 }
 export const testPush = (memberKey) =>
-  apiRequest("/api/push-test", "POST", memberKey ? { memberKey } : {});
+  apiRequest("/api/reminders/test", "POST", memberKey ? { memberKey } : {});
 export const sendReminders = (memberKey, periodId) =>
-  apiRequest("/api/reminders", "POST", {
+  apiRequest("/api/reminders/send", "POST", {
     ...(memberKey ? { memberKey } : {}),
     ...(periodId ? { periodId } : {}),
   });

@@ -18,8 +18,6 @@ import { createHealthRouter } from "./routes/health.js";
 
 const DEFAULT_ORIGINS = [
   "https://flexkas.flexbox.web.id",
-  "https://kas.flexboxstudio.site",
-  "https://kas-flexbox.vercel.app",
   "http://127.0.0.1:5194",
   "http://localhost:5194",
 ];

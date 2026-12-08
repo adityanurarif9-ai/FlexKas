@@ -7,7 +7,7 @@ const keys = webpush.generateVAPIDKeys(),
 await mkdir(".local-data", { recursive: true });
 await writeFile(
   path,
-  `# Rahasia backend; jangan unggah file ini ke GitHub/chat.\nVAPID_PUBLIC_KEY=${keys.publicKey}\nVITE_VAPID_PUBLIC_KEY=${keys.publicKey}\nVAPID_PRIVATE_KEY=${keys.privateKey}\nVAPID_SUBJECT=https://kas-flexbox.vercel.app\nCRON_SECRET=${randomBytes(32).toString("hex")}\n`,
+  `# Rahasia backend; jangan unggah file ini ke GitHub/chat.\nVAPID_PUBLIC_KEY=${keys.publicKey}\nVITE_VAPID_PUBLIC_KEY=${keys.publicKey}\nVAPID_PRIVATE_KEY=${keys.privateKey}\nVAPID_SUBJECT=https://flexkas.flexbox.web.id\nCRON_SECRET=${randomBytes(32).toString("hex")}\n`,
   { flag: "wx", mode: 0o600 },
 );
 console.log(

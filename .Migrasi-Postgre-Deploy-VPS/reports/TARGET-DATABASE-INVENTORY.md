@@ -1,5 +1,8 @@
 # TARGET DATABASE INVENTORY — Phase 3
 
+> **LEGACY ARCHIVE — historical reference only. Do not execute these Supabase data migration, deployment, or infrastructure instructions.**
+
+
 Status: `PASS` for inspection only
 Tanggal: 2026-12-08
 

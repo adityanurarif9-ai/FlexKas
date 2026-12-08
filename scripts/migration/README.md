@@ -1,5 +1,7 @@
 # FlexKas Phase 3 migration tooling
 
+> **LEGACY ARCHIVE — DO NOT EXECUTE.** FlexKas Phase 3 has moved to the standalone PostgreSQL architecture. These Supabase export/import/reconciliation steps are historical only and are not part of setup, deployment, or runtime operations. Do not provide Supabase credentials or run these commands.
+
 Status awal: `BLOCKED` untuk source export sampai owner menyediakan credential Supabase migration. Tool tidak mengubah Supabase.
 
 ## Env lokal

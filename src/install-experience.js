@@ -89,7 +89,7 @@ export function createInstallExperience({
   }
   function instructions(env) {
     if (!env.secure)
-      return '<p>Pemasangan aplikasi memerlukan alamat HTTPS. Buka alamat FlexKas berikut dari browser HP.</p><a class="btn primary" href="https://kas-flexbox.vercel.app/">Buka kas-flexbox.vercel.app</a>';
+      return '<p>Pemasangan aplikasi memerlukan alamat HTTPS. Buka alamat FlexKas berikut dari browser HP.</p><a class="btn primary" href="https://flexkas.flexbox.web.id/">Buka flexkas.flexbox.web.id</a>';
     if (env.inApp)
       return "<p>Buka tautan ini di browser utama HP terlebih dahulu.</p><ol><li>Ketuk menu <strong>⋮</strong> atau <strong>…</strong> pada aplikasi ini.</li><li>Pilih <strong>Buka di Chrome</strong> atau <strong>Buka di Safari</strong>.</li><li>Di browser tersebut, buka kembali tombol <strong>Pasang aplikasi</strong> di FlexKas.</li></ol>";
     if (env.platform === "ios")
