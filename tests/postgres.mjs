@@ -31,13 +31,27 @@ test("PostgreSQL 18 schema enforces roles, CAS revisions and reminder claims", {
       1,
     );
 
+    // Accounts are deliberately not seeded by migrations: production creates
+    // them with one-time passwords. Provision a throwaway pair just for this
+    // assertion and remove it again, so the test never depends on or leaves
+    // real credentials behind.
+    const seeded = await pool.query(
+      `insert into public.app_users(member_key, login_identifier, status, password_reset_required)
+       select m.member_key, m.login_email, 'password_reset_required', true
+         from public.flex_members m
+        where m.member_key in ('adit','fakhri')
+       on conflict (member_key) do nothing
+       returning member_key, id`,
+    );
     const users = await pool.query(
-      "select member_key, id from public.app_users where member_key in ('adit','fakhri')",
+      `select member_key, id, password_hash from public.app_users
+        where member_key in ('adit','fakhri')`,
     );
     const userId = Object.fromEntries(
       users.rows.map((row) => [row.member_key, row.id]),
     );
-    assert.ok(userId.adit && userId.fakhri, "akun contoh harus sudah dibuat");
+    const createdByTest = new Set(seeded.rows.map((row) => row.member_key));
+    assert.ok(userId.adit && userId.fakhri, "akun uji harus dapat dibuat");
 
     const client = await pool.connect();
     let savepoint = 0;
@@ -163,11 +177,55 @@ test("PostgreSQL 18 schema enforces roles, CAS revisions and reminder claims", {
         ])
       ).rows[0].s;
       assert.equal(snapshotAfter.profile.access_role, "admin");
+
+      // Runtime role must not own the schema it writes to. A deployment that
+      // skips docker/postgres-init would run migrations as the API role and
+      // silently grant DDL/ownership; assert the split when both roles exist.
+      const roles = await client.query(
+        `select rolname from pg_roles
+          where rolname in ('flexkas_migrator','flexkas_api','flexkas_owner')`,
+      );
+      const roleNames = roles.rows.map((row) => row.rolname);
+      const splitRoles =
+        roleNames.includes("flexkas_migrator") && roleNames.includes("flexkas_api");
+
+      if (splitRoles) {
+        const ownership = await client.query(
+          `select n.nspowner::regrole::text as schema_owner
+             from pg_namespace n where n.nspname = 'public'`,
+        );
+        assert.equal(ownership.rows[0].schema_owner, "flexkas_migrator");
+
+        const assets = await client.query(
+          `select tablename, tableowner from pg_tables
+            where schemaname = 'public' and tablename in ('flex_wallet','app_users')`,
+        );
+        assert.equal(assets.rowCount, 2);
+        for (const row of assets.rows) assert.equal(row.tableowner, "flexkas_migrator");
+
+        const apiWrite = await client.query(
+          `select has_table_privilege('flexkas_api','public.flex_wallet','INSERT') as ins,
+                  has_table_privilege('flexkas_api','public.flex_wallet','SELECT') as sel,
+                  has_schema_privilege('flexkas_api','public','CREATE') as create`,
+        );
+        assert.equal(apiWrite.rows[0].ins, true);
+        assert.equal(apiWrite.rows[0].sel, true);
+        assert.equal(apiWrite.rows[0].create, false, "runtime role must not create objects");
+      }
     } finally {
       await client.query("ROLLBACK");
       client.release();
     }
   } finally {
+    try {
+      await pool.query(
+        `delete from public.app_users where member_key = any($1::text[])
+           and password_hash is null`,
+        [[...createdByTest]],
+      );
+    } catch {
+      // Cleanup is best-effort; never mask the real assertion result.
+    }
     await closePool(pool);
   }
 });

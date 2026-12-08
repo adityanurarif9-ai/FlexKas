@@ -42,7 +42,7 @@ Frontend runtime tidak menggunakan Supabase. Skema Supabase dan berkas historis 
    npm run migrate:db
    ```
 
-4. Pada database baru saja, buat akun yang memang belum ada. Script menghasilkan password acak pada `.local-data/`; pemanggilan ulang untuk akun yang sama akan mengganti password akun itu.
+4. Pada database baru saja, buat akun yang memang belum ada. Script menghasilkan password acak pada `.local-data/` dan tidak menampilkannya di log. Akun yang sudah punya password **tidak** ditimpa; gunakan `--rotate <anggota>` untuk mengganti satu akun secara sengaja.
 
    ```powershell
    npm run setup:accounts -- fakhri adit rainer kiandra bima
@@ -67,6 +67,7 @@ Frontend runtime tidak menggunakan Supabase. Skema Supabase dan berkas historis 
 | `DATABASE_URL` | Koneksi PostgreSQL backend; jangan pernah diberi awalan `VITE_` |
 | `NODE_ENV`, `HOST`, `PORT` | Mode dan alamat bind API; production memakai cookie `Secure` |
 | `APP_ORIGIN`, `APP_ORIGINS` | Origin aplikasi untuk tautan pemulihan dan validasi origin mutasi |
+| `TRUST_PROXY` | Jumlah reverse-proxy tepercaya (production: `2` = Coolify proxy + nginx) |
 | `VITE_VAPID_PUBLIC_KEY`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Web Push; hanya kunci publik yang boleh masuk ke bundle frontend |
 | `CRON_SECRET` | Bearer secret minimal 32 karakter untuk job pengingat terjadwal |
 | `RECOVERY_DELIVERY_URL` | Endpoint pengiriman email pemulihan; kosong berarti email tidak dikirim |
@@ -115,10 +116,27 @@ Phase 3 implementasi berstatus **PASS** berdasarkan laporan dan pengujian aktual
 
 Folder [`.Migrasi-Postgre-Deploy-VPS/`](./.Migrasi-Postgre-Deploy-VPS/README.md) adalah arsip legacy. Jangan mengikuti langkah ekspor/impor Supabase atau menjalankan prosedur migrasi data di dalamnya.
 
-## VPS staging via Coolify
+## VPS deployment via Coolify
 
-Root `docker-compose.yml` adalah source deployment Git-based di Coolify (branch `main`, build context `.`). Stack membangun frontend Vite menjadi Nginx static image, meneruskan `/api/*` ke API, menjalankan migration job terpisah dengan role `flexkas_migrator`, dan menjalankan API dengan role runtime `flexkas_api`. PostgreSQL 18 memakai image `postgres:18.7-bookworm` dan named volume khusus di mount parent `/var/lib/postgresql`.
+Root `docker-compose.yml` is the Git-based deployment source in Coolify (branch
+`main`, build context `.`). The stack:
 
-Di Coolify buat Project `FlexKas` dan Environment `staging`, lalu tambahkan Docker Compose Application dari repository. Gunakan `docker-compose.yml` pada root. Set `APP_ORIGIN` ke HTTPS staging URL yang bukan domain production, lalu masukkan seluruh password role melalui secret store sesuai [matriks environment](./.FlexKas-SelfHosted-Roadmap/06-ENVIRONMENT-SECRETS-MATRIX.md). Gunakan password acak hex agar aman dipakai di `DATABASE_URL`. Jangan menjalankan scheduler atau mengisi recovery/VAPID secrets sebelum provider dan perangkat staging disiapkan.
+- builds the Vite frontend into an nginx static image and proxies `/api/*` to
+  the private Express API;
+- runs migrations in a one-shot `migrate` job using `flexkas_migrator`;
+- runs the API with the least-privilege `flexkas_api` role;
+- runs PostgreSQL 18 on an internal network with a named volume and no published
+  port.
 
-Compose tidak memublikasikan port database/API dan memisahkan database pada network internal. API berada pada network aplikasi untuk menerima proxy dan outbound provider. Batas sumber daya awal ada pada Compose; ukur pemakaian nyata setelah deploy. Laporan audit/setup/validasi Phase 4 berada di [folder roadmap self-hosted](./.FlexKas-SelfHosted-Roadmap/reports/).
+Production target is `https://flexkas.flexbox.web.id`. In Coolify create the
+production environment, add this repository as a Docker Compose application,
+set `APP_ORIGIN=https://flexkas.flexbox.web.id` and `TRUST_PROXY=2`, then attach
+the domain to the **web** service (internal port `80`). Put every database
+password and VAPID/cron secret in Coolify's secret store — never in Git. Generate
+URL-safe secrets with `openssl rand -hex 32` because they are interpolated into
+`DATABASE_URL`.
+
+Do not enable the scheduler or real push delivery until accounts and recipients
+are approved. Bootstrap accounts once after the first healthy deploy; see
+[`VPS-DEPLOYMENT-READINESS.md`](./VPS-DEPLOYMENT-READINESS.md) for the full
+audit, fixes, validation, backup/restore procedure, and remaining owner actions.

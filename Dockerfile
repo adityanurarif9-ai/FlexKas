@@ -16,7 +16,10 @@ ENV NODE_ENV=production HOST=0.0.0.0 PORT=8787
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev && npm cache clean --force
+# server/ imports shared pure modules from src/ (account-policy, transaction-notices,
+# notification-policy); they have no browser or build-step dependencies.
 COPY server ./server
+COPY src ./src
 COPY database ./database
 COPY scripts/migrate-db.mjs ./scripts/migrate-db.mjs
 EXPOSE 8787

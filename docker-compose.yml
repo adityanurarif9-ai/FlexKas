@@ -1,18 +1,28 @@
+# FlexKas production stack for Coolify (Docker Compose build pack).
+#
+# Routing: Coolify Proxy -> web (nginx, internal :80) -> /api/* -> api (private :8787)
+# PostgreSQL is never published and lives only on the internal `database` network.
+# Every secret is injected from the Coolify environment; nothing is committed.
+
 services:
   postgres:
     image: postgres:18.7-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_DB: flexkas
+      # Bootstrap superuser: used only to initialise the cluster and roles.
       POSTGRES_USER: flexkas_bootstrap
       POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?set POSTGRES_ADMIN_PASSWORD in Coolify}
       POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
       PGDATA: /var/lib/postgresql/18/docker
+      # Read by docker/postgres-init/01-flexkas-roles.sql on first initialisation.
       FLEXKAS_OWNER_PASSWORD: ${FLEXKAS_OWNER_PASSWORD:?set FLEXKAS_OWNER_PASSWORD in Coolify}
       FLEXKAS_MIGRATOR_PASSWORD: ${FLEXKAS_MIGRATOR_PASSWORD:?set FLEXKAS_MIGRATOR_PASSWORD in Coolify}
       FLEXKAS_API_PASSWORD: ${FLEXKAS_API_PASSWORD:?set FLEXKAS_API_PASSWORD in Coolify}
       FLEXKAS_BACKUP_PASSWORD: ${FLEXKAS_BACKUP_PASSWORD:?set FLEXKAS_BACKUP_PASSWORD in Coolify}
     volumes:
+      # Mount the parent directory: PostgreSQL 18 keeps data in a major-version
+      # subdirectory, so mounting PGDATA itself breaks `docker compose down/up`.
       - flexkas-postgres:/var/lib/postgresql
       - ./docker/postgres-init/01-flexkas-roles.sql:/docker-entrypoint-initdb.d/01-flexkas-roles.sql:ro
     networks:
@@ -22,13 +32,15 @@ services:
       interval: 10s
       timeout: 5s
       retries: 6
-      start_period: 15s
+      start_period: 30s
     deploy:
       resources:
         limits:
           cpus: "1.00"
           memory: 1200M
 
+  # One-shot schema job. Exits 0 when the schema is up to date, so `api` can
+  # wait for service_completed_successfully and never serves a stale schema.
   migrate:
     build:
       context: .
@@ -40,6 +52,7 @@ services:
       NODE_ENV: production
       DATABASE_URL: postgresql://flexkas_migrator:${FLEXKAS_MIGRATOR_PASSWORD}@postgres:5432/flexkas
       DATABASE_POOL_MAX: 2
+      DATABASE_APPLICATION_NAME: flexkas-migrate
     depends_on:
       postgres:
         condition: service_healthy
@@ -61,10 +74,14 @@ services:
       NODE_ENV: production
       HOST: 0.0.0.0
       PORT: 8787
+      # Runtime role: DML only, never the owner or bootstrap account.
       DATABASE_URL: postgresql://flexkas_api:${FLEXKAS_API_PASSWORD}@postgres:5432/flexkas
       DATABASE_POOL_MAX: 5
-      APP_ORIGIN: ${APP_ORIGIN:?set APP_ORIGIN to the HTTPS staging origin}
-      APP_ORIGINS: ${APP_ORIGIN:?set APP_ORIGIN to the HTTPS staging origin}
+      DATABASE_APPLICATION_NAME: flexkas-api
+      APP_ORIGIN: ${APP_ORIGIN:?set APP_ORIGIN to https://flexkas.flexbox.web.id}
+      APP_ORIGINS: ${APP_ORIGINS:-${APP_ORIGIN}}
+      # browser -> Coolify proxy -> nginx -> express
+      TRUST_PROXY: ${TRUST_PROXY:-2}
       RECOVERY_DELIVERY_URL: ${RECOVERY_DELIVERY_URL:-}
       RECOVERY_DEBUG_LINKS: "false"
       CRON_SECRET: ${CRON_SECRET:-}
@@ -86,21 +103,24 @@ services:
       interval: 15s
       timeout: 5s
       retries: 5
-      start_period: 20s
+      start_period: 30s
     deploy:
       resources:
         limits:
           cpus: "0.75"
           memory: 512M
 
+  # Public entrypoint. Attach the Coolify domain to THIS service (internal port
+  # 80). Coolify joins the proxy to this stack network automatically.
   web:
     build:
       context: .
       dockerfile: Dockerfile
       target: web
       args:
+        # Same-origin API: the browser calls /api on the public domain.
         VITE_API_BASE_URL: ""
-        VITE_VAPID_PUBLIC_KEY: ${VITE_VAPID_PUBLIC_KEY:-}
+        VITE_VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
     restart: unless-stopped
     expose:
       - "80"
@@ -114,7 +134,7 @@ services:
       interval: 15s
       timeout: 5s
       retries: 5
-      start_period: 5s
+      start_period: 10s
     deploy:
       resources:
         limits:
@@ -122,6 +142,7 @@ services:
           memory: 128M
 
 networks:
+  default:
   database:
     internal: true
 

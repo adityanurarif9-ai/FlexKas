@@ -1,11 +1,14 @@
 import { hashPassword } from "../server/auth/passwords.js";
 import { closePool, createPool } from "../server/db/pool.js";
 import { randomBytes } from "node:crypto";
+import { mkdir, writeFile } from "node:fs/promises";
 
+// Single-member password rotation. The new password is never printed: it is
+// written to a 0600 file under .local-data/ so deployment logs stay clean.
 const member = process.argv[2];
 const KEYS = ["adit", "rainer", "kiandra", "bima", "fakhri"];
 if (!KEYS.includes(member)) {
-  console.error("Pemakaian: node --env-file=.env.local scripts/reset-password.mjs <adit|rainer|kiandra|bima|fakhri>");
+  console.error("Pemakaian: npm run reset:password -- <adit|rainer|kiandra|bima|fakhri>");
   process.exit(1);
 }
 
@@ -24,16 +27,29 @@ try {
     [member, hashValue],
   );
   if (!result.rows.length)
-    throw new Error(`Akun ${member} belum ada. Jalankan scripts/create-accounts.mjs dulu.`);
+    throw new Error(`Akun ${member} belum ada. Jalankan npm run setup:accounts dulu.`);
   await pool.query(
     `update public.app_refresh_sessions set revoked_at = now()
       where revoked_at is null
         and user_id = (select id from public.app_users where member_key = $1)`,
     [member],
   );
-  console.log(`Password baru untuk ${member} (${result.rows[0].login_identifier}):`);
-  console.log(password);
-  console.log("Simpan sekarang; password tidak ditampilkan lagi.");
+
+  const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
+  const path = `.local-data/reset-${member}-${stamp}.txt`;
+  await mkdir(".local-data", { recursive: true });
+  await writeFile(
+    path,
+    [
+      "FlexKas - password baru (rahasia, jangan di-commit atau dibagikan)",
+      `Dibuat: ${new Date().toISOString()}`,
+      `${member}\t${result.rows[0].login_identifier}\t${password}`,
+      "",
+    ].join("\n"),
+    { mode: 0o600 },
+  );
+  console.log(`Password ${member} diganti dan semua sesi lamanya dicabut.`);
+  console.log(`Password baru ditulis ke ${path} (diabaikan Git, mode 0600).`);
 } finally {
   await closePool(pool);
 }

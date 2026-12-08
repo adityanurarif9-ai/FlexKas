@@ -70,7 +70,10 @@ export function createApp({ env = process.env, pool = createPool(env) } = {}) {
   const repo = createNotificationRepo(pool);
 
   app.disable("x-powered-by");
-  app.set("trust proxy", 1);
+  // Production chain is browser -> Coolify/Traefik -> nginx -> Express (2 proxies).
+  // TRUST_PROXY lets an operator widen/narrow without code changes.
+  const trustProxy = Number(env.TRUST_PROXY ?? "2");
+  app.set("trust proxy", Number.isFinite(trustProxy) && trustProxy >= 0 ? trustProxy : 2);
   app.use((req, res, next) => {
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("X-Content-Type-Options", "nosniff");
