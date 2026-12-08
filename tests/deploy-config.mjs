@@ -25,6 +25,15 @@ test("runtime image ships every directory the server imports", async () => {
   assert.match(runtime, /^COPY server \.\/server$/m);
   assert.match(runtime, /^COPY database \.\/database$/m);
   assert.match(runtime, /^COPY scripts\/migrate-db\.mjs/m);
+  // Account provisioning must exist inside the image; it cannot be run from
+  // the host because the runtime stage has no host bind mount of the repo.
+  assert.match(runtime, /^COPY scripts\/create-accounts\.mjs/m);
+  assert.match(runtime, /^COPY scripts\/reset-password\.mjs/m);
+  assert.match(
+    runtime,
+    /chown -R node:node \/app\/\.local-data/,
+    "the non-root API user must own .local-data to write 0600 credential files",
+  );
 });
 
 test("web image builds the Vite bundle and serves it through nginx", () => {
@@ -74,4 +83,20 @@ test("production env stays hardened", () => {
   const web = compose.slice(compose.indexOf("  web:"));
   assert.doesNotMatch(web, /VAPID_PRIVATE_KEY/);
   assert.doesNotMatch(dockerfile, /COPY \.env/);
+
+  // Vite only inlines VITE_* build args, so the web build must map the public
+  // VAPID key into VITE_VAPID_PUBLIC_KEY while keeping the private key out.
+  assert.match(web, /VITE_VAPID_PUBLIC_KEY:/);
+  assert.match(web, /VITE_API_BASE_URL: ""/);
+  assert.match(dockerfile, /^ARG VITE_VAPID_PUBLIC_KEY=$/m);
+});
+
+test("compose avoids non-portable nested variable interpolation", () => {
+  // ${A:-${B}} breaks under Coolify's env_file interpolation: DATABASE_URL and
+  // APP_ORIGINS must stay single-level so the resolved .env is predictable.
+  const active = compose
+    .split("\n")
+    .filter((line) => !line.trimStart().startsWith("#"))
+    .join("\n");
+  assert.doesNotMatch(active, /\$\{[A-Z_]+:-[^}]*\$\{/);
 });

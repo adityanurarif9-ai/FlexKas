@@ -21,9 +21,18 @@ RUN npm ci --omit=dev && npm cache clean --force
 COPY server ./server
 COPY src ./src
 COPY database ./database
+# Migration runner plus the one-time account provisioning/reset tools. They are
+# only ever executed manually through `docker exec`, never at container start.
 COPY scripts/migrate-db.mjs ./scripts/migrate-db.mjs
-EXPOSE 8787
+COPY scripts/create-accounts.mjs ./scripts/create-accounts.mjs
+COPY scripts/reset-password.mjs ./scripts/reset-password.mjs
+COPY scripts/link-recovery-emails.mjs ./scripts/link-recovery-emails.mjs
+# The API process runs as the non-root `node` user but must own its working
+# directory so `docker exec` tooling can write the 0600 credential file into
+# /app/.local-data (Git-ignored, never part of the image).
+RUN mkdir -p /app/.local-data && chown -R node:node /app/.local-data /app/scripts
 USER node
+EXPOSE 8787
 CMD ["node", "server/index.js"]
 
 FROM nginx:1.30.8-alpine AS web
