@@ -1,0 +1,55 @@
+PEMULIHAN FLEXKAS — SALINAN 10 DESEMBER 2026
+
+Sumber: database Supabase proyek kas_flexbox (fogheiyuilwfjiebdxqn).
+Ini salinan terbaru yang masih tersedia di Supabase, bukan salinan database VPS.
+Transaksi yang hanya dibuat di VPS setelah pindah tidak tercakup.
+
+ISI
+- flexkas.sql: struktur PostgreSQL mandiri dan data untuk database BARU.
+- flexkas-data-PRIVATE.json: data akun, hash password, profil, kas dan riwayat notifikasi.
+- flexkas-kas.json: data kas dan anggota tanpa kredensial akun.
+- transaksi.csv: 38 transaksi untuk diperiksa atau dipetakan ke struktur lain.
+- folder/file logo: wordmark FlexKas SVG/PNG, ikon dan logo Flexbox asli.
+- HASIL-VERIFIKASI.txt: hasil uji impor pada PostgreSQL lokal terpisah.
+
+DATA YANG DISELAMATKAN
+5 akun beserta hash password dan profil; 5 anggota; state kas lengkap termasuk
+38 transaksi, 63 periode iuran, pengaturan iuran dan periode terpilih;
+75 catatan pengiriman pengingat; 5 catatan pembatasan tes push.
+Tabel event transaksi dan pengiriman notifikasi transaksi kosong di sumber.
+Pemasukan Rp1.235.000; pengeluaran Rp86.000; saldo Rp1.149.000.
+Kredensial push perangkat tidak disertakan. Anggota perlu mengaktifkan ulang
+notifikasi sesudah aplikasi dipindahkan. Sesi login dan tautan reset lama tidak
+dipindahkan; pengguna perlu login ulang.
+
+UNTUK TEMAN YANG MENGELOLA VPS
+1. Cadangkan database VPS yang sekarang terlebih dahulu. Jangan hapus data baru.
+2. Buat database baru yang khusus untuk pemulihan, misalnya flexkas_recovery.
+3. Dengan PostgreSQL 17+ dan psql, gunakan role pemilik database tersebut:
+
+   createdb -U NAMA_ROLE flexkas_recovery
+   psql -U NAMA_ROLE -d flexkas_recovery -v ON_ERROR_STOP=1 -f flexkas.sql
+
+   Ganti NAMA_ROLE dengan role PostgreSQL milik VPS. Host/port dapat ditambahkan
+   sesuai konfigurasi server. Jangan menempelkan password ke dokumen/chat.
+   SQL memakai transaksi, sehingga impor gagal tidak meninggalkan separuh data.
+4. Periksa hasil:
+
+   select count(*) from public.flex_accounts;
+   select jsonb_array_length(state->'transactions') from public.flex_wallet;
+
+   Hasil yang diharapkan: 5 akun dan 38 transaksi.
+5. Aplikasi VPS HARUS memakai struktur/backend yang cocok. SQL ini memakai
+   flex_accounts sebagai pengganti auth.users dan flex_wallet.state untuk kas.
+   Jika temanmu merancang tabel lain, gunakan JSON/CSV untuk memetakan data
+   terlebih dahulu. Mengimpor database saja tidak otomatis menyambungkan aplikasi.
+6. Backend harus mendukung hash bcrypt lama ($2a/$2b/$2y) atau melakukan reset
+   password. Jangan memperlakukan hash sebagai password biasa.
+7. Setelah uji login, saldo, transaksi dan iuran berhasil, baru arahkan aplikasi
+   ke database yang sesuai. Penyesuaian VPS belum dilakukan dalam penyalinan ini.
+
+PRIVASI
+ZIP ini berisi email, hash akun dan data keuangan internal tim. Kirim hanya
+kepada pengelola VPS yang dipercaya. Jangan upload ke repo GitHub publik,
+folder public website, atau grup umum. Hash tidak menampilkan password asli,
+tetapi tetap harus dijaga. Database Supabase sumber tidak diubah.

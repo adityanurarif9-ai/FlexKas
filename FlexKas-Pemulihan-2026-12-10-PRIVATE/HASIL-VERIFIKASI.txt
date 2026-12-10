@@ -1,0 +1,7 @@
+Ekspor sumber: 2026-12-10T14:44:50.034769+00:00
+Impor PostgreSQL terpisah melalui PGlite: BERHASIL
+Akun: 5; profil: 5; transaksi: 38; periode iuran: 63
+Pemasukan: Rp 1235000; pengeluaran: Rp 86000; saldo: Rp 1149000
+State kas, revision, email dan hash akun: cocok persis dengan ekspor sumber.
+Kredensial push perangkat tidak diekspor; aktifkan ulang notifikasi sesudah pindah.
+Belum diterapkan atau diuji pada VPS milik pengguna.

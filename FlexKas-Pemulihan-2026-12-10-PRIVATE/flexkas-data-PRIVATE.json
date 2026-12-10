@@ -1,0 +1,1553 @@
+{
+  "tests": [
+    {
+      "user_id": "a007044d-3a64-4146-bd1b-6c958b4c4964",
+      "last_test_at": "2026-11-02T16:53:02.615012+00:00"
+    },
+    {
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "last_test_at": "2026-11-30T05:22:45.364088+00:00"
+    },
+    {
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "last_test_at": "2026-11-30T05:22:53.254235+00:00"
+    },
+    {
+      "user_id": "3bf7bc96-0933-4df2-8135-1f76da45e514",
+      "last_test_at": "2026-12-03T08:56:09.568156+00:00"
+    },
+    {
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "last_test_at": "2026-12-03T08:56:10.984766+00:00"
+    }
+  ],
+  "events": [],
+  "wallet": [
+    {
+      "state": {
+        "demo": false,
+        "members": [
+          {
+            "id": "flexbox-adit",
+            "name": "Adit",
+            "role": "Leader"
+          },
+          {
+            "id": "flexbox-rainer",
+            "name": "Rainer",
+            "role": "Wakil Leader"
+          },
+          {
+            "id": "flexbox-kiandra",
+            "name": "Kiandra",
+            "role": "Keamanan"
+          },
+          {
+            "id": "flexbox-bima",
+            "name": "Bima",
+            "role": "Kreatif"
+          },
+          {
+            "id": "flexbox-fakhri",
+            "name": "Fakhri",
+            "role": "Bendahara"
+          }
+        ],
+        "weeklyDues": 5000,
+        "duesPeriods": [
+          {
+            "id": "2026-W01",
+            "end": "2026-10-29",
+            "week": 1,
+            "year": 2026,
+            "start": "2026-10-23"
+          },
+          {
+            "id": "2026-W02",
+            "end": "2026-11-05",
+            "week": 2,
+            "year": 2026,
+            "start": "2026-10-30"
+          },
+          {
+            "id": "2026-W03",
+            "end": "2026-11-12",
+            "week": 3,
+            "year": 2026,
+            "start": "2026-11-06"
+          },
+          {
+            "id": "2026-W04",
+            "end": "2026-11-19",
+            "week": 4,
+            "year": 2026,
+            "start": "2026-11-13"
+          },
+          {
+            "id": "2026-W05",
+            "end": "2026-11-26",
+            "week": 5,
+            "year": 2026,
+            "start": "2026-11-20"
+          },
+          {
+            "id": "2026-W06",
+            "end": "2026-12-03",
+            "week": 6,
+            "year": 2026,
+            "start": "2026-11-27"
+          },
+          {
+            "id": "2026-W07",
+            "end": "2026-12-10",
+            "week": 7,
+            "year": 2026,
+            "start": "2026-12-04"
+          },
+          {
+            "id": "2026-W08",
+            "end": "2026-12-17",
+            "week": 8,
+            "year": 2026,
+            "start": "2026-12-11"
+          },
+          {
+            "id": "2026-W09",
+            "end": "2026-12-24",
+            "week": 9,
+            "year": 2026,
+            "start": "2026-12-18"
+          },
+          {
+            "id": "2026-W10",
+            "end": "2026-12-31",
+            "week": 10,
+            "year": 2026,
+            "start": "2026-12-25"
+          },
+          {
+            "id": "2027-W01",
+            "end": "2027-01-07",
+            "week": 1,
+            "year": 2027,
+            "start": "2027-01-01"
+          },
+          {
+            "id": "2027-W02",
+            "end": "2027-01-14",
+            "week": 2,
+            "year": 2027,
+            "start": "2027-01-08"
+          },
+          {
+            "id": "2027-W03",
+            "end": "2027-01-21",
+            "week": 3,
+            "year": 2027,
+            "start": "2027-01-15"
+          },
+          {
+            "id": "2027-W04",
+            "end": "2027-01-28",
+            "week": 4,
+            "year": 2027,
+            "start": "2027-01-22"
+          },
+          {
+            "id": "2027-W05",
+            "end": "2027-02-04",
+            "week": 5,
+            "year": 2027,
+            "start": "2027-01-29"
+          },
+          {
+            "id": "2027-W06",
+            "end": "2027-02-11",
+            "week": 6,
+            "year": 2027,
+            "start": "2027-02-05"
+          },
+          {
+            "id": "2027-W07",
+            "end": "2027-02-18",
+            "week": 7,
+            "year": 2027,
+            "start": "2027-02-12"
+          },
+          {
+            "id": "2027-W08",
+            "end": "2027-02-25",
+            "week": 8,
+            "year": 2027,
+            "start": "2027-02-19"
+          },
+          {
+            "id": "2027-W09",
+            "end": "2027-03-04",
+            "week": 9,
+            "year": 2027,
+            "start": "2027-02-26"
+          },
+          {
+            "id": "2027-W10",
+            "end": "2027-03-11",
+            "week": 10,
+            "year": 2027,
+            "start": "2027-03-05"
+          },
+          {
+            "id": "2027-W11",
+            "end": "2027-03-18",
+            "week": 11,
+            "year": 2027,
+            "start": "2027-03-12"
+          },
+          {
+            "id": "2027-W12",
+            "end": "2027-03-25",
+            "week": 12,
+            "year": 2027,
+            "start": "2027-03-19"
+          },
+          {
+            "id": "2027-W13",
+            "end": "2027-04-01",
+            "week": 13,
+            "year": 2027,
+            "start": "2027-03-26"
+          },
+          {
+            "id": "2027-W14",
+            "end": "2027-04-08",
+            "week": 14,
+            "year": 2027,
+            "start": "2027-04-02"
+          },
+          {
+            "id": "2027-W15",
+            "end": "2027-04-15",
+            "week": 15,
+            "year": 2027,
+            "start": "2027-04-09"
+          },
+          {
+            "id": "2027-W16",
+            "end": "2027-04-22",
+            "week": 16,
+            "year": 2027,
+            "start": "2027-04-16"
+          },
+          {
+            "id": "2027-W17",
+            "end": "2027-04-29",
+            "week": 17,
+            "year": 2027,
+            "start": "2027-04-23"
+          },
+          {
+            "id": "2027-W18",
+            "end": "2027-05-06",
+            "week": 18,
+            "year": 2027,
+            "start": "2027-04-30"
+          },
+          {
+            "id": "2027-W19",
+            "end": "2027-05-13",
+            "week": 19,
+            "year": 2027,
+            "start": "2027-05-07"
+          },
+          {
+            "id": "2027-W20",
+            "end": "2027-05-20",
+            "week": 20,
+            "year": 2027,
+            "start": "2027-05-14"
+          },
+          {
+            "id": "2027-W21",
+            "end": "2027-05-27",
+            "week": 21,
+            "year": 2027,
+            "start": "2027-05-21"
+          },
+          {
+            "id": "2027-W22",
+            "end": "2027-06-03",
+            "week": 22,
+            "year": 2027,
+            "start": "2027-05-28"
+          },
+          {
+            "id": "2027-W23",
+            "end": "2027-06-10",
+            "week": 23,
+            "year": 2027,
+            "start": "2027-06-04"
+          },
+          {
+            "id": "2027-W24",
+            "end": "2027-06-17",
+            "week": 24,
+            "year": 2027,
+            "start": "2027-06-11"
+          },
+          {
+            "id": "2027-W25",
+            "end": "2027-06-24",
+            "week": 25,
+            "year": 2027,
+            "start": "2027-06-18"
+          },
+          {
+            "id": "2027-W26",
+            "end": "2027-07-01",
+            "week": 26,
+            "year": 2027,
+            "start": "2027-06-25"
+          },
+          {
+            "id": "2027-W27",
+            "end": "2027-07-08",
+            "week": 27,
+            "year": 2027,
+            "start": "2027-07-02"
+          },
+          {
+            "id": "2027-W28",
+            "end": "2027-07-15",
+            "week": 28,
+            "year": 2027,
+            "start": "2027-07-09"
+          },
+          {
+            "id": "2027-W29",
+            "end": "2027-07-22",
+            "week": 29,
+            "year": 2027,
+            "start": "2027-07-16"
+          },
+          {
+            "id": "2027-W30",
+            "end": "2027-07-29",
+            "week": 30,
+            "year": 2027,
+            "start": "2027-07-23"
+          },
+          {
+            "id": "2027-W31",
+            "end": "2027-08-05",
+            "week": 31,
+            "year": 2027,
+            "start": "2027-07-30"
+          },
+          {
+            "id": "2027-W32",
+            "end": "2027-08-12",
+            "week": 32,
+            "year": 2027,
+            "start": "2027-08-06"
+          },
+          {
+            "id": "2027-W33",
+            "end": "2027-08-19",
+            "week": 33,
+            "year": 2027,
+            "start": "2027-08-13"
+          },
+          {
+            "id": "2027-W34",
+            "end": "2027-08-26",
+            "week": 34,
+            "year": 2027,
+            "start": "2027-08-20"
+          },
+          {
+            "id": "2027-W35",
+            "end": "2027-09-02",
+            "week": 35,
+            "year": 2027,
+            "start": "2027-08-27"
+          },
+          {
+            "id": "2027-W36",
+            "end": "2027-09-09",
+            "week": 36,
+            "year": 2027,
+            "start": "2027-09-03"
+          },
+          {
+            "id": "2027-W37",
+            "end": "2027-09-16",
+            "week": 37,
+            "year": 2027,
+            "start": "2027-09-10"
+          },
+          {
+            "id": "2027-W38",
+            "end": "2027-09-23",
+            "week": 38,
+            "year": 2027,
+            "start": "2027-09-17"
+          },
+          {
+            "id": "2027-W39",
+            "end": "2027-09-30",
+            "week": 39,
+            "year": 2027,
+            "start": "2027-09-24"
+          },
+          {
+            "id": "2027-W40",
+            "end": "2027-10-07",
+            "week": 40,
+            "year": 2027,
+            "start": "2027-10-01"
+          },
+          {
+            "id": "2027-W41",
+            "end": "2027-10-14",
+            "week": 41,
+            "year": 2027,
+            "start": "2027-10-08"
+          },
+          {
+            "id": "2027-W42",
+            "end": "2027-10-21",
+            "week": 42,
+            "year": 2027,
+            "start": "2027-10-15"
+          },
+          {
+            "id": "2027-W43",
+            "end": "2027-10-28",
+            "week": 43,
+            "year": 2027,
+            "start": "2027-10-22"
+          },
+          {
+            "id": "2027-W44",
+            "end": "2027-11-04",
+            "week": 44,
+            "year": 2027,
+            "start": "2027-10-29"
+          },
+          {
+            "id": "2027-W45",
+            "end": "2027-11-11",
+            "week": 45,
+            "year": 2027,
+            "start": "2027-11-05"
+          },
+          {
+            "id": "2027-W46",
+            "end": "2027-11-18",
+            "week": 46,
+            "year": 2027,
+            "start": "2027-11-12"
+          },
+          {
+            "id": "2027-W47",
+            "end": "2027-11-25",
+            "week": 47,
+            "year": 2027,
+            "start": "2027-11-19"
+          },
+          {
+            "id": "2027-W48",
+            "end": "2027-12-02",
+            "week": 48,
+            "year": 2027,
+            "start": "2027-11-26"
+          },
+          {
+            "id": "2027-W49",
+            "end": "2027-12-09",
+            "week": 49,
+            "year": 2027,
+            "start": "2027-12-03"
+          },
+          {
+            "id": "2027-W50",
+            "end": "2027-12-16",
+            "week": 50,
+            "year": 2027,
+            "start": "2027-12-10"
+          },
+          {
+            "id": "2027-W51",
+            "end": "2027-12-23",
+            "week": 51,
+            "year": 2027,
+            "start": "2027-12-17"
+          },
+          {
+            "id": "2027-W52",
+            "end": "2027-12-30",
+            "week": 52,
+            "year": 2027,
+            "start": "2027-12-24"
+          },
+          {
+            "id": "2027-W53",
+            "end": "2027-12-31",
+            "week": 53,
+            "year": 2027,
+            "start": "2027-12-31"
+          }
+        ],
+        "monthlyDues": 5000,
+        "transactions": [
+          {
+            "id": "0e7f47f5-6853-436e-88b7-69dfa6337b84",
+            "date": "2026-11-02",
+            "note": "Kass",
+            "type": "income",
+            "title": "Iuran Adit",
+            "amount": 10000,
+            "category": "Iuran",
+            "memberId": "flexbox-adit",
+            "duesPeriod": "2026-W01"
+          },
+          {
+            "id": "f55fb771-ac4f-43d7-92c4-4130702dded4",
+            "date": "2026-11-02",
+            "note": "Kass",
+            "type": "income",
+            "title": "Iuran Rainer",
+            "amount": 10000,
+            "category": "Iuran",
+            "memberId": "flexbox-rainer",
+            "duesPeriod": "2026-W01"
+          },
+          {
+            "id": "019dadd8-8d64-4a85-9e53-39f9da90a727",
+            "date": "2026-11-02",
+            "note": "Kasss",
+            "type": "income",
+            "title": "Iuran Kiandra",
+            "amount": 10000,
+            "category": "Iuran",
+            "memberId": "flexbox-kiandra",
+            "duesPeriod": "2026-W01"
+          },
+          {
+            "id": "eba082f0-081e-4c23-b0b1-2902e8fe519b",
+            "date": "2026-11-02",
+            "note": "Kasss",
+            "type": "income",
+            "title": "Iuran Bima",
+            "amount": 10000,
+            "category": "Iuran",
+            "memberId": "flexbox-bima",
+            "duesPeriod": "2026-W01"
+          },
+          {
+            "id": "c4d09d22-605c-435a-9497-44fb65d1c1e8",
+            "date": "2026-11-02",
+            "note": "Kasss",
+            "type": "income",
+            "title": "Iuran Fakhri",
+            "amount": 10000,
+            "category": "Iuran",
+            "memberId": "flexbox-fakhri",
+            "duesPeriod": "2026-W01"
+          },
+          {
+            "id": "1f9da9bb-740d-4d31-967b-08940381ba64",
+            "date": "2026-11-02",
+            "note": "Kaasss",
+            "type": "income",
+            "title": "Iuran Adit",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-adit",
+            "duesPeriod": "2026-W02"
+          },
+          {
+            "id": "1b6c533f-2296-4d72-bf06-494350615442",
+            "date": "2026-11-02",
+            "note": "Kassss",
+            "type": "income",
+            "title": "Iuran Rainer",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-rainer",
+            "duesPeriod": "2026-W02"
+          },
+          {
+            "id": "45798aec-5f59-4921-a37d-ca1065c11f51",
+            "date": "2026-11-02",
+            "note": "Kasss",
+            "type": "income",
+            "title": "Iuran Kiandra",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-kiandra",
+            "duesPeriod": "2026-W02"
+          },
+          {
+            "id": "8c272a0f-6bec-42d6-bee8-b0ef63378687",
+            "date": "2026-11-02",
+            "note": "Kasss",
+            "type": "income",
+            "title": "Iuran Bima",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-bima",
+            "duesPeriod": "2026-W02"
+          },
+          {
+            "id": "d8c5739c-6ae3-4239-ae0e-bd8a42217778",
+            "date": "2026-11-02",
+            "note": "Kasss",
+            "type": "income",
+            "title": "Iuran Fakhri",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-fakhri",
+            "duesPeriod": "2026-W02"
+          },
+          {
+            "id": "11cbbedf-d752-4422-b7e7-4bb371517b90",
+            "date": "2026-11-02",
+            "note": "Admin domain",
+            "type": "expense",
+            "title": "Bayar Admin domain",
+            "amount": 40000,
+            "category": "Operasional"
+          },
+          {
+            "id": "49080448-7618-4901-a691-84869b4bed8b",
+            "date": "2026-11-02",
+            "note": "Bayar sekaligus 1 minggu. Kassss",
+            "type": "income",
+            "title": "Iuran Adit — Minggu 3 / 2026",
+            "amount": 5000,
+            "batchId": "7bede735-580e-400e-b51e-dba22c77ee54",
+            "category": "Iuran",
+            "memberId": "flexbox-adit",
+            "duesPeriod": "2026-W03"
+          },
+          {
+            "id": "3d5df49b-227a-48f1-afdf-2dff918cf57f",
+            "date": "2026-11-02",
+            "note": "Bayar sekaligus 1 minggu. Kasssss",
+            "type": "income",
+            "title": "Iuran Kiandra — Minggu 3 / 2026",
+            "amount": 5000,
+            "batchId": "b7ee410a-7f1d-498b-816a-ef8bbd7bdbf0",
+            "category": "Iuran",
+            "memberId": "flexbox-kiandra",
+            "duesPeriod": "2026-W03"
+          },
+          {
+            "id": "29a3c05a-5daa-4515-b348-f4c1e0d8d59c",
+            "date": "2026-11-03",
+            "note": "Print dan beli materi",
+            "type": "expense",
+            "title": "Print dan materai",
+            "amount": 21000,
+            "category": "Operasional"
+          },
+          {
+            "id": "667ca5ec-1bde-47a5-b02a-5ec3edb16022",
+            "date": "2026-11-11",
+            "note": "Kass",
+            "type": "income",
+            "title": "Iuran Rainer",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-rainer",
+            "duesPeriod": "2026-W03"
+          },
+          {
+            "id": "41252fd5-8bb8-4c56-922b-b03a5c9c53cc",
+            "date": "2026-11-11",
+            "note": "Kass",
+            "type": "income",
+            "title": "Iuran Fakhri",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-fakhri",
+            "duesPeriod": "2026-W03"
+          },
+          {
+            "id": "62874b38-3693-4dc1-b3d1-484353ca7166",
+            "date": "2026-11-16",
+            "note": "Kasss",
+            "type": "income",
+            "title": "Iuran Rainer",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-rainer",
+            "duesPeriod": "2026-W04"
+          },
+          {
+            "id": "02cd9744-580e-4b6b-9d23-4540c249afe2",
+            "date": "2026-11-16",
+            "note": "Kasss",
+            "type": "income",
+            "title": "Iuran Kiandra",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-kiandra",
+            "duesPeriod": "2026-W04"
+          },
+          {
+            "id": "cb2955c2-1305-4158-824f-3e91bb77e286",
+            "date": "2026-11-16",
+            "note": "Kass",
+            "type": "income",
+            "title": "Iuran Adit",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-adit",
+            "duesPeriod": "2026-W04"
+          },
+          {
+            "id": "ccd02239-faa9-46b1-83e1-cfe709a8bffe",
+            "date": "2026-11-16",
+            "note": "Kass",
+            "type": "income",
+            "title": "Iuran Bima",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-bima",
+            "duesPeriod": "2026-W03"
+          },
+          {
+            "id": "3b3d51aa-71ce-47ef-b73b-b6a78fc57445",
+            "date": "2026-11-20",
+            "note": "Kass",
+            "type": "income",
+            "title": "Iuran Fakhri",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-fakhri",
+            "duesPeriod": "2026-W07"
+          },
+          {
+            "id": "d34ac3e2-3712-40a1-b47c-3d4718b623be",
+            "date": "2026-11-20",
+            "note": "Kasss",
+            "type": "income",
+            "title": "Iuran Bima",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-bima",
+            "duesPeriod": "2026-W04"
+          },
+          {
+            "id": "54ced25e-8e08-4329-a037-c5bb3ab8da07",
+            "date": "2026-11-24",
+            "note": "Kass",
+            "type": "income",
+            "title": "Iuran Adit",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-adit",
+            "duesPeriod": "2026-W05"
+          },
+          {
+            "id": "88f26a35-0710-40c7-8f93-78e1a2eb06a3",
+            "date": "2026-11-25",
+            "note": "Kass",
+            "type": "income",
+            "title": "Iuran Rainer",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-rainer",
+            "duesPeriod": "2026-W05"
+          },
+          {
+            "id": "dcd34895-05ce-4235-8b6c-52bbf147046e",
+            "date": "2026-11-25",
+            "note": "Kass",
+            "type": "income",
+            "title": "Iuran Fakhri",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-fakhri",
+            "duesPeriod": "2026-W05"
+          },
+          {
+            "id": "0f0e49e2-f13d-4f34-b7bd-e794679ea501",
+            "date": "2026-11-26",
+            "note": "Uang Lebihan langganan AI",
+            "type": "income",
+            "title": "Uang AI",
+            "amount": 50000,
+            "category": "Lainnya"
+          },
+          {
+            "id": "1dcd0028-e3f6-4557-a9f8-33ec8728ea49",
+            "date": "2026-11-28",
+            "note": "Kasss",
+            "type": "income",
+            "title": "Iuran Kiandra",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-kiandra",
+            "duesPeriod": "2026-W05"
+          },
+          {
+            "id": "fd31c051-cb7d-4adf-a3eb-8372b6c021a3",
+            "date": "2026-11-29",
+            "note": "Bayar ilyasa",
+            "type": "expense",
+            "title": "Bayar Ilyas",
+            "amount": 16000,
+            "category": "Lainnya"
+          },
+          {
+            "id": "135c3415-3384-4464-b707-9254fc4712cd",
+            "date": "2026-11-29",
+            "note": "Kasss",
+            "type": "income",
+            "title": "Iuran Adit",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-adit",
+            "duesPeriod": "2026-W06"
+          },
+          {
+            "id": "43482cca-e718-4fff-9a2e-c3f82542088b",
+            "date": "2026-11-30",
+            "note": "Bayar kas",
+            "type": "income",
+            "title": "Iuran Bima",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-bima",
+            "duesPeriod": "2026-W05"
+          },
+          {
+            "id": "1536a31e-4abc-4559-88d5-86733ea295b7",
+            "date": "2026-11-30",
+            "note": "Bayar kas",
+            "type": "income",
+            "title": "Iuran Bima",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-bima",
+            "duesPeriod": "2026-W06"
+          },
+          {
+            "id": "68ea2316-c948-47e0-9a8d-d73e213d6880",
+            "date": "2026-11-30",
+            "note": "Bayar kas",
+            "type": "income",
+            "title": "Iuran Bima",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-bima",
+            "duesPeriod": "2026-W07"
+          },
+          {
+            "id": "1e001948-6ef9-4bcc-b859-8864d2bd219b",
+            "date": "2026-11-30",
+            "note": "Bayar kas",
+            "type": "income",
+            "title": "Iuran Bima",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-bima",
+            "duesPeriod": "2026-W08"
+          },
+          {
+            "id": "57f2ef26-0b30-41df-aa4d-4cec69d209f1",
+            "date": "2026-11-30",
+            "note": "Kass",
+            "type": "income",
+            "title": "Iuran Rainer",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-rainer",
+            "duesPeriod": "2026-W06"
+          },
+          {
+            "id": "97324ff4-b00f-4493-9a06-278f38ae89b5",
+            "date": "2026-11-30",
+            "note": "Kasss",
+            "type": "income",
+            "title": "Iuran Rainer",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-rainer",
+            "duesPeriod": "2026-W07"
+          },
+          {
+            "id": "f1f75bed-226c-4869-bcc0-154e18b75dc1",
+            "date": "2026-12-03",
+            "note": "Uang PLN",
+            "type": "income",
+            "title": "Uang Video PLN",
+            "amount": 1000000,
+            "category": "Proyek"
+          },
+          {
+            "id": "2ca6e4c8-2de8-4666-bc61-c040a02793ea",
+            "date": "2026-12-03",
+            "note": "Kasss",
+            "type": "income",
+            "title": "Iuran Fakhri",
+            "amount": 5000,
+            "category": "Iuran",
+            "memberId": "flexbox-fakhri",
+            "duesPeriod": "2026-W06"
+          },
+          {
+            "id": "d264af58-6edf-41bb-a18d-a2b60cae7315",
+            "date": "2026-12-01",
+            "note": "Print Proposal Planet Shoes",
+            "type": "expense",
+            "title": "Bayar Print Proposal Planet Shoes",
+            "amount": 9000,
+            "category": "Operasional"
+          }
+        ],
+        "duesFrequency": "weekly",
+        "openingBalance": 0,
+        "teamRosterVersion": 1,
+        "selectedDuesPeriod": "2026-W01"
+      },
+      "revision": 41,
+      "singleton": true,
+      "updated_at": "2026-12-03T09:00:47.071857+00:00",
+      "updated_by": "a007044d-3a64-4146-bd1b-6c958b4c4964"
+    }
+  ],
+  "members": [
+    {
+      "member_key": "adit",
+      "access_role": "viewer",
+      "login_email": "adit@flexboxstudio.site",
+      "display_name": "Adit",
+      "display_role": "Leader"
+    },
+    {
+      "member_key": "bima",
+      "access_role": "viewer",
+      "login_email": "bima@flexboxstudio.site",
+      "display_name": "Bima",
+      "display_role": "Kreatif"
+    },
+    {
+      "member_key": "fakhri",
+      "access_role": "admin",
+      "login_email": "fakhri@flexboxstudio.site",
+      "display_name": "Fakhri",
+      "display_role": "Bendahara"
+    },
+    {
+      "member_key": "kiandra",
+      "access_role": "viewer",
+      "login_email": "kiandra@flexboxstudio.site",
+      "display_name": "Kiandra",
+      "display_role": "Keamanan"
+    },
+    {
+      "member_key": "rainer",
+      "access_role": "viewer",
+      "login_email": "rainer@flexboxstudio.site",
+      "display_name": "Rainer",
+      "display_role": "Wakil Leader"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "3bf7bc96-0933-4df2-8135-1f76da45e514",
+      "email": "adityanurarif9@gmail.com",
+      "enabled": true,
+      "password_hash": "$2a$10$aJaKAmZMUu4F1Sw3U1Lc2u/GNw3LUx4f.Gp05HODSDiEpYjbq5GtW",
+      "email_verified": true
+    },
+    {
+      "id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "email": "rainersimanjuntak59@gmail.com",
+      "enabled": true,
+      "password_hash": "$2a$10$8Y1TSi5cSah4EleEjPgaBelxwDvf0Vwlqr27i4x9Jivt3bn3a9c9m",
+      "email_verified": true
+    },
+    {
+      "id": "a007044d-3a64-4146-bd1b-6c958b4c4964",
+      "email": "fakhribgxsbagaswidyatmoko@gmail.com",
+      "enabled": true,
+      "password_hash": "$2a$10$HgBT.M8ET.vAUjeCBlG96.SThlwy03ve92HrqJKnPgpFjZ9HED3pK",
+      "email_verified": true
+    },
+    {
+      "id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "email": "bima@flexboxstudio.site",
+      "enabled": true,
+      "password_hash": "$2a$10$jNBc0kIeRxAHuQVd2FFGH.UOb.4hJbVmQ4SqFvoSLRNliYQwhDNEi",
+      "email_verified": true
+    },
+    {
+      "id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "email": "kiandragagahsatriautama@gmail.com",
+      "enabled": true,
+      "password_hash": "$2a$10$zHSn5YGeEkcDWr3CucfJxu3cI0D0lh8lsFd5UkF3OCoaUSqzPATfa",
+      "email_verified": true
+    }
+  ],
+  "profiles": [
+    {
+      "user_id": "3bf7bc96-0933-4df2-8135-1f76da45e514",
+      "created_at": "2026-11-02T15:57:24.526666+00:00",
+      "member_key": "adit"
+    },
+    {
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "created_at": "2026-11-02T15:57:25.031138+00:00",
+      "member_key": "rainer"
+    },
+    {
+      "user_id": "a007044d-3a64-4146-bd1b-6c958b4c4964",
+      "created_at": "2026-11-02T15:57:23.656262+00:00",
+      "member_key": "fakhri"
+    },
+    {
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "created_at": "2026-11-02T15:57:26.38372+00:00",
+      "member_key": "bima"
+    },
+    {
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "created_at": "2026-11-02T15:57:25.564384+00:00",
+      "member_key": "kiandra"
+    }
+  ],
+  "reminders": [
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W03",
+      "updated_at": "2026-11-06T11:07:13.567+00:00",
+      "day_jakarta": "2026-11-06"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W03",
+      "updated_at": "2026-11-06T11:07:14.722+00:00",
+      "day_jakarta": "2026-11-06"
+    },
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W03",
+      "updated_at": "2026-11-07T11:07:13.936+00:00",
+      "day_jakarta": "2026-11-07"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W03",
+      "updated_at": "2026-11-07T11:07:14.606+00:00",
+      "day_jakarta": "2026-11-07"
+    },
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W03",
+      "updated_at": "2026-11-08T11:07:13.845+00:00",
+      "day_jakarta": "2026-11-08"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W03",
+      "updated_at": "2026-11-08T11:07:14.9+00:00",
+      "day_jakarta": "2026-11-08"
+    },
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W03",
+      "updated_at": "2026-11-09T11:07:13.824+00:00",
+      "day_jakarta": "2026-11-09"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W03",
+      "updated_at": "2026-11-09T11:07:14.821+00:00",
+      "day_jakarta": "2026-11-09"
+    },
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W03",
+      "updated_at": "2026-11-10T11:07:13.688+00:00",
+      "day_jakarta": "2026-11-10"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W03",
+      "updated_at": "2026-11-10T11:07:14.853+00:00",
+      "day_jakarta": "2026-11-10"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W03",
+      "updated_at": "2026-11-11T11:07:13.967+00:00",
+      "day_jakarta": "2026-11-11"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W03",
+      "updated_at": "2026-11-12T11:07:14.365+00:00",
+      "day_jakarta": "2026-11-12"
+    },
+    {
+      "status": "sent",
+      "user_id": "3bf7bc96-0933-4df2-8135-1f76da45e514",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-13T11:07:13.788+00:00",
+      "day_jakarta": "2026-11-13"
+    },
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-13T11:07:14.59+00:00",
+      "day_jakarta": "2026-11-13"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-13T11:07:15.527+00:00",
+      "day_jakarta": "2026-11-13"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-13T11:07:16.327+00:00",
+      "day_jakarta": "2026-11-13"
+    },
+    {
+      "status": "sent",
+      "user_id": "3bf7bc96-0933-4df2-8135-1f76da45e514",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-14T11:07:13.836+00:00",
+      "day_jakarta": "2026-11-14"
+    },
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-14T11:07:14.876+00:00",
+      "day_jakarta": "2026-11-14"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-14T11:07:15.621+00:00",
+      "day_jakarta": "2026-11-14"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-14T11:07:16.23+00:00",
+      "day_jakarta": "2026-11-14"
+    },
+    {
+      "status": "sent",
+      "user_id": "3bf7bc96-0933-4df2-8135-1f76da45e514",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-15T11:07:13.832+00:00",
+      "day_jakarta": "2026-11-15"
+    },
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-15T11:07:14.6+00:00",
+      "day_jakarta": "2026-11-15"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-15T11:07:15.79+00:00",
+      "day_jakarta": "2026-11-15"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-15T11:07:16.35+00:00",
+      "day_jakarta": "2026-11-15"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-16T01:11:27.714+00:00",
+      "day_jakarta": "2026-11-16"
+    },
+    {
+      "status": "sent",
+      "user_id": "3bf7bc96-0933-4df2-8135-1f76da45e514",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-16T01:14:03.922+00:00",
+      "day_jakarta": "2026-11-16"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-16T01:21:58.32+00:00",
+      "day_jakarta": "2026-11-16"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-17T11:07:13.858+00:00",
+      "day_jakarta": "2026-11-17"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-18T11:07:13.839+00:00",
+      "day_jakarta": "2026-11-18"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W04",
+      "updated_at": "2026-11-19T11:07:13.853+00:00",
+      "day_jakarta": "2026-11-19"
+    },
+    {
+      "status": "sent",
+      "user_id": "3bf7bc96-0933-4df2-8135-1f76da45e514",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-20T11:07:13.675+00:00",
+      "day_jakarta": "2026-11-20"
+    },
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-20T11:07:14.324+00:00",
+      "day_jakarta": "2026-11-20"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-20T11:07:15.104+00:00",
+      "day_jakarta": "2026-11-20"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-20T11:07:15.71+00:00",
+      "day_jakarta": "2026-11-20"
+    },
+    {
+      "status": "sent",
+      "user_id": "3bf7bc96-0933-4df2-8135-1f76da45e514",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-21T11:07:13.722+00:00",
+      "day_jakarta": "2026-11-21"
+    },
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-21T11:07:14.772+00:00",
+      "day_jakarta": "2026-11-21"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-21T11:07:15.615+00:00",
+      "day_jakarta": "2026-11-21"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-21T11:07:16.652+00:00",
+      "day_jakarta": "2026-11-21"
+    },
+    {
+      "status": "sent",
+      "user_id": "3bf7bc96-0933-4df2-8135-1f76da45e514",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-22T11:07:13.866+00:00",
+      "day_jakarta": "2026-11-22"
+    },
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-22T11:07:15+00:00",
+      "day_jakarta": "2026-11-22"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-22T11:07:15.809+00:00",
+      "day_jakarta": "2026-11-22"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-22T11:07:16.66+00:00",
+      "day_jakarta": "2026-11-22"
+    },
+    {
+      "status": "sent",
+      "user_id": "3bf7bc96-0933-4df2-8135-1f76da45e514",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-23T11:07:13.736+00:00",
+      "day_jakarta": "2026-11-23"
+    },
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-23T11:07:14.576+00:00",
+      "day_jakarta": "2026-11-23"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-23T11:07:15.542+00:00",
+      "day_jakarta": "2026-11-23"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-23T11:07:16.288+00:00",
+      "day_jakarta": "2026-11-23"
+    },
+    {
+      "status": "sent",
+      "user_id": "3bf7bc96-0933-4df2-8135-1f76da45e514",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-24T11:07:14.098+00:00",
+      "day_jakarta": "2026-11-24"
+    },
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-24T11:07:14.891+00:00",
+      "day_jakarta": "2026-11-24"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-24T11:07:15.863+00:00",
+      "day_jakarta": "2026-11-24"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-24T11:07:16.637+00:00",
+      "day_jakarta": "2026-11-24"
+    },
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-25T11:07:13.964+00:00",
+      "day_jakarta": "2026-11-25"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-25T11:07:14.839+00:00",
+      "day_jakarta": "2026-11-25"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-25T11:07:15.979+00:00",
+      "day_jakarta": "2026-11-25"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-26T11:07:13.814+00:00",
+      "day_jakarta": "2026-11-26"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-26T11:07:14.836+00:00",
+      "day_jakarta": "2026-11-26"
+    },
+    {
+      "status": "sent",
+      "user_id": "3bf7bc96-0933-4df2-8135-1f76da45e514",
+      "period_id": "2026-W06",
+      "updated_at": "2026-11-27T11:07:13.842+00:00",
+      "day_jakarta": "2026-11-27"
+    },
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W06",
+      "updated_at": "2026-11-27T11:07:14.928+00:00",
+      "day_jakarta": "2026-11-27"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W06",
+      "updated_at": "2026-11-27T11:07:15.916+00:00",
+      "day_jakarta": "2026-11-27"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W06",
+      "updated_at": "2026-11-27T11:07:16.699+00:00",
+      "day_jakarta": "2026-11-27"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-28T10:19:49.728+00:00",
+      "day_jakarta": "2026-11-28"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W05",
+      "updated_at": "2026-11-28T10:19:49.826+00:00",
+      "day_jakarta": "2026-11-28"
+    },
+    {
+      "status": "sent",
+      "user_id": "3bf7bc96-0933-4df2-8135-1f76da45e514",
+      "period_id": "2026-W06",
+      "updated_at": "2026-11-28T11:07:13.53+00:00",
+      "day_jakarta": "2026-11-28"
+    },
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W06",
+      "updated_at": "2026-11-28T11:07:14.596+00:00",
+      "day_jakarta": "2026-11-28"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W06",
+      "updated_at": "2026-11-28T11:07:15.521+00:00",
+      "day_jakarta": "2026-11-28"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W06",
+      "updated_at": "2026-11-28T11:07:16.461+00:00",
+      "day_jakarta": "2026-11-28"
+    },
+    {
+      "status": "sent",
+      "user_id": "3bf7bc96-0933-4df2-8135-1f76da45e514",
+      "period_id": "2026-W06",
+      "updated_at": "2026-11-29T11:07:13.843+00:00",
+      "day_jakarta": "2026-11-29"
+    },
+    {
+      "status": "sent",
+      "user_id": "4499af9a-72a2-41bd-a636-38f63eece3a7",
+      "period_id": "2026-W06",
+      "updated_at": "2026-11-29T11:07:14.69+00:00",
+      "day_jakarta": "2026-11-29"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W06",
+      "updated_at": "2026-11-29T11:07:15.755+00:00",
+      "day_jakarta": "2026-11-29"
+    },
+    {
+      "status": "sent",
+      "user_id": "a7975ddf-ee3d-4531-98fc-4438fd6bc711",
+      "period_id": "2026-W06",
+      "updated_at": "2026-11-29T11:07:16.346+00:00",
+      "day_jakarta": "2026-11-29"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W06",
+      "updated_at": "2026-11-30T11:07:13.845+00:00",
+      "day_jakarta": "2026-11-30"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W06",
+      "updated_at": "2026-12-01T11:07:13.903+00:00",
+      "day_jakarta": "2026-12-01"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W06",
+      "updated_at": "2026-12-02T11:07:13.877+00:00",
+      "day_jakarta": "2026-12-02"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W06",
+      "updated_at": "2026-12-03T11:07:13.497+00:00",
+      "day_jakarta": "2026-12-03"
+    },
+    {
+      "status": "sent",
+      "user_id": "3bf7bc96-0933-4df2-8135-1f76da45e514",
+      "period_id": "2026-W07",
+      "updated_at": "2026-12-04T11:07:13.915+00:00",
+      "day_jakarta": "2026-12-04"
+    },
+    {
+      "status": "sent",
+      "user_id": "e7e73921-2815-47e4-b11f-1e138f112296",
+      "period_id": "2026-W07",
+      "updated_at": "2026-12-04T11:07:15.143+00:00",
+      "day_jakarta": "2026-12-04"
+    }
+  ],
+  "deliveries": [],
+  "exported_at": "2026-12-10T14:44:50.034769+00:00",
+  "subscriptions": []
+}
