@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "generated_at": "2026-12-11T00:00:00Z",
+  "note": "SHA-256 of the read-only recovery files. Do not regenerate after a merge; verification must fail if a source file changes.",
+  "files": {
+    "flexkas.sql": "caa99acd5cf498210048d07b9cb9e991ef1ae4897146e50ad00898f1eeb219ee",
+    "flexkas-data-PRIVATE.json": "f871d8924ff45a616f0364abe9cfb35dad9672ce9349ce3eb1d110e4387f23a8",
+    "flexkas-kas.json": "1768e96a4cfbead180eb9f81426e3177f28c9e1304cb9a2221c105a4af084b6c",
+    "transaksi.csv": "81903799e23671dcca760c069a01b1660dc77106d2be4551c3d04f7346b6ecd0",
+    "HASIL-VERIFIKASI.txt": "9a846dac649e1d8ff5921e37bd910d07a876d6f877f392a6d1d3dc179dba5d84",
+    "CARA-PULIHKAN.txt": "7b3dfac2979d4dd1d0e01cfb43e5dd06fe4ddc2b3e0d92f5ad6a3bf152c8f05d"
+  }
+}

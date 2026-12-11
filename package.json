@@ -10,6 +10,7 @@
     "test": "node --test tests/*.mjs",
     "test:db": "node --env-file-if-exists=.env --env-file-if-exists=.env.local --no-warnings --test tests/postgres.mjs",
     "migrate:db": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate-db.mjs",
+    "import:legacy": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/import-legacy-selected.mjs",
     "dev:api": "node --env-file-if-exists=.env --env-file-if-exists=.env.local server/index.js",
     "icons": "node scripts/build-icons.mjs",
     "setup:accounts": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/create-accounts.mjs",
